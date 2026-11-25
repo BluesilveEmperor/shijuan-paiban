@@ -9,3 +9,6 @@ rdkit_control/
 *.aux
 *.log
 *.out
+
+# python
+__pycache__/
