@@ -1,0 +1,33 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[atom/.style={font=\small, inner sep=0.6pt}]
+  \coordinate (a0) at (2.10,-0.71);
+  \coordinate (a1) at (1.48,-0.16);
+  \node[atom] (a2) at (1.66,0.65) {O};
+  \node[atom] (a3) at (0.70,-0.41) {O};
+  \coordinate (a4) at (0.09,0.14);
+  \coordinate (a5) at (0.26,0.95);
+  \coordinate (a6) at (-0.35,1.50);
+  \coordinate (a7) at (-1.14,1.25);
+  \coordinate (a8) at (-1.31,0.44);
+  \coordinate (a9) at (-0.70,-0.11);
+  \coordinate (a10) at (-0.87,-0.92);
+  \node[atom] (a11) at (-0.26,-1.47) {O};
+  \node[atom] (a12) at (-1.66,-1.17) {OH};
+  \draw[line width=0.9pt] (a0) -- (a1);
+  \draw[line width=0.9pt, shorten >=3.5pt, double, double distance=2.2pt] (a1) -- (a2);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a1) -- (a3);
+  \draw[line width=0.9pt, shorten <=3.5pt] (a3) -- (a4);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a4) -- (a5);
+  \draw[line width=0.9pt] (a5) -- (a6);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a6) -- (a7);
+  \draw[line width=0.9pt] (a7) -- (a8);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a8) -- (a9);
+  \draw[line width=0.9pt] (a9) -- (a10);
+  \draw[line width=0.9pt, shorten >=3.5pt, double, double distance=2.2pt] (a10) -- (a11);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a10) -- (a12);
+  \draw[line width=0.9pt] (a9) -- (a4);
+\end{tikzpicture}
+\end{document}

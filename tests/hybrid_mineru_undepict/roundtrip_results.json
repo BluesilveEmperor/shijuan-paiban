@@ -1,0 +1,80 @@
+[
+  {
+    "file": "mol_01",
+    "original": "O=Cc1ccc(F)cc1",
+    "roundtrip": "O=Cc1ccc(F)cc1",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_02",
+    "original": "CCOC(=O)CC#N",
+    "roundtrip": "CCOC(=O)CC#N",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_03",
+    "original": "CCOC(=O)CC(c1ccc(F)cc1)C(C#N)C(=O)OCC",
+    "roundtrip": "CCOC(=O)CC(c1ccc(F)cc1)C(C#N)C(=O)OCC",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_04",
+    "original": "Oc1ccc2c(c1)OCO2",
+    "roundtrip": "Oc1ccc2c(c1)OCO2",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_05",
+    "original": "O=C1CC(c2ccc(F)cc2)C(COc2ccc3c(c2)OCO3)CN1",
+    "roundtrip": "O=C1CC(c2ccc(F)cc2)C(COc2ccc3c(c2)OCO3)CN1",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_06",
+    "original": "CC(=O)Oc1ccccc1C(=O)O",
+    "roundtrip": "CC(=O)Oc1ccccc1C(=O)O",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_07",
+    "original": "NNC(=O)c1ccncc1",
+    "roundtrip": "NNC(=O)c1ccncc1",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_08",
+    "original": "COc1cc(C=O)ccc1O",
+    "roundtrip": "COc1cc(C=O)ccc1O",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_09",
+    "original": "COc1cc(C=NNC(=O)c2ccncc2)ccc1O",
+    "roundtrip": "COc1cc(/C=N/NC(=O)c2ccncc2)ccc1O",
+    "verdict": "MATCH*"
+  },
+  {
+    "file": "mol_10",
+    "original": "CC1(C)CCCCC1CO",
+    "roundtrip": "CC1(C)CCCCC1CO",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_11",
+    "original": "Oc1ccccc1",
+    "roundtrip": "Oc1ccccc1",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_12",
+    "original": "O=CO",
+    "roundtrip": "O=CO",
+    "verdict": "MATCH"
+  },
+  {
+    "file": "mol_13",
+    "original": "OCc1cccc(O)c1",
+    "roundtrip": "OCc1cccc(O)c1",
+    "verdict": "MATCH"
+  }
+]

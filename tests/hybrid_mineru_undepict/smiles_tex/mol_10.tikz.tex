@@ -1,0 +1,22 @@
+\begin{tikzpicture}[atom/.style={font=\small, inner sep=0.6pt}]
+  \coordinate (a0) at (0.65,-1.21);
+  \coordinate (a1) at (0.26,-0.48);
+  \coordinate (a2) at (-0.39,-0.98);
+  \coordinate (a3) at (1.05,-0.22);
+  \coordinate (a4) at (1.22,0.58);
+  \coordinate (a5) at (0.61,1.14);
+  \coordinate (a6) at (-0.17,0.88);
+  \coordinate (a7) at (-0.35,0.08);
+  \coordinate (a8) at (-1.13,-0.17);
+  \node[atom] (a9) at (-1.75,0.38) {OH};
+  \draw[line width=0.9pt] (a0) -- (a1);
+  \draw[line width=0.9pt] (a1) -- (a2);
+  \draw[line width=0.9pt] (a1) -- (a3);
+  \draw[line width=0.9pt] (a3) -- (a4);
+  \draw[line width=0.9pt] (a4) -- (a5);
+  \draw[line width=0.9pt] (a5) -- (a6);
+  \draw[line width=0.9pt] (a6) -- (a7);
+  \draw[line width=0.9pt] (a7) -- (a8);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a8) -- (a9);
+  \draw[line width=0.9pt] (a7) -- (a1);
+\end{tikzpicture}

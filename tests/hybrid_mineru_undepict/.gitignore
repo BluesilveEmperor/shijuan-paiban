@@ -1,2 +1,11 @@
 # mineru 提取的中间产物（原图/布局/模型 JSON），可由 step1 重新生成
 mineru_out/
+
+# 闭环验证的 PNG 中间产物，可由 step5 重新生成
+smiles_png/
+rdkit_control/
+
+# xelatex 编译中间产物
+*.aux
+*.log
+*.out

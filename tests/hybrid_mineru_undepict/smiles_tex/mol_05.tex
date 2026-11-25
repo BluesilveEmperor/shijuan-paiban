@@ -1,0 +1,60 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[atom/.style={font=\small, inner sep=0.6pt}]
+  \node[atom] (a0) at (3.75,-0.34) {O};
+  \coordinate (a1) at (2.94,-0.49);
+  \coordinate (a2) at (2.40,0.13);
+  \coordinate (a3) at (1.59,-0.03);
+  \coordinate (a4) at (1.05,0.60);
+  \coordinate (a5) at (1.32,1.38);
+  \coordinate (a6) at (0.78,2.00);
+  \coordinate (a7) at (-0.03,1.84);
+  \node[atom] (a8) at (-0.57,2.47) {F};
+  \coordinate (a9) at (-0.30,1.06);
+  \coordinate (a10) at (0.24,0.44);
+  \coordinate (a11) at (1.32,-0.81);
+  \coordinate (a12) at (0.51,-0.96);
+  \node[atom] (a13) at (-0.03,-0.34) {O};
+  \coordinate (a14) at (-0.84,-0.50);
+  \coordinate (a15) at (-1.11,-1.28);
+  \coordinate (a16) at (-1.92,-1.43);
+  \coordinate (a17) at (-2.46,-0.81);
+  \coordinate (a18) at (-2.19,-0.03);
+  \coordinate (a19) at (-1.38,0.13);
+  \node[atom] (a20) at (-2.85,0.47) {O};
+  \coordinate (a21) at (-3.52,-0.00);
+  \node[atom] (a22) at (-3.28,-0.79) {O};
+  \coordinate (a23) at (1.86,-1.43);
+  \node[atom] (a24) at (2.67,-1.27) {NH};
+  \draw[line width=0.9pt, shorten <=3.5pt, double, double distance=2.2pt] (a0) -- (a1);
+  \draw[line width=0.9pt] (a1) -- (a2);
+  \draw[line width=0.9pt] (a2) -- (a3);
+  \draw[line width=0.9pt] (a3) -- (a4);
+  \draw[line width=0.9pt] (a4) -- (a5);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a5) -- (a6);
+  \draw[line width=0.9pt] (a6) -- (a7);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a7) -- (a8);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a7) -- (a9);
+  \draw[line width=0.9pt] (a9) -- (a10);
+  \draw[line width=0.9pt] (a3) -- (a11);
+  \draw[line width=0.9pt] (a11) -- (a12);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a12) -- (a13);
+  \draw[line width=0.9pt, shorten <=3.5pt] (a13) -- (a14);
+  \draw[line width=0.9pt] (a14) -- (a15);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a15) -- (a16);
+  \draw[line width=0.9pt] (a16) -- (a17);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a17) -- (a18);
+  \draw[line width=0.9pt] (a18) -- (a19);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a18) -- (a20);
+  \draw[line width=0.9pt, shorten <=3.5pt] (a20) -- (a21);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a21) -- (a22);
+  \draw[line width=0.9pt] (a11) -- (a23);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a23) -- (a24);
+  \draw[line width=0.9pt, shorten <=3.5pt] (a24) -- (a1);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a10) -- (a4);
+  \draw[line width=0.9pt, double, double distance=2.2pt] (a19) -- (a14);
+  \draw[line width=0.9pt, shorten <=3.5pt] (a22) -- (a17);
+\end{tikzpicture}
+\end{document}

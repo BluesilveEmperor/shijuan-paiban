@@ -39,3 +39,15 @@ Raw JSON: undepict_results.json
 4. **检测器漏检（唯一 false negative）**：第3题键线式图（120×142px 小图，含多个断开片段），`/v1/segment` 置信度降到 0.2 仍检不出。**兜底方案有效**：直接调 `/v1/recognize` 返回 `C/C=C/C.Oc1cc(O)cc(O)c1`（`.` 分隔多组分，附 warning 提示对照原图）。→ 管线设计：segment 返回 0 regions 且图片尺寸小时，用 recognize 直连兜底。
 5. **孤儿图**：`1120c2dd…`、`4afb5b0a…` 未被 full.md 引用（水印类），无影响。
 6. **API 细节**：unidepict API base 为 `…/undepict/api`（网页路径 `…/undepict` 与 API 路径不同）；认证 `Authorization: Bearer <key>`；响应含 formula/inchikey/validity 等结构校验字段，可直接用于后处理质检。
+
+## SMILES → LaTeX standalone 渲染（Step 4~6）
+
+**链路**：`undepict_results.json`（13 个 SMILES）→ RDKit 2D 坐标 + Kekulé 化 → 生成 skeletal 风格 TikZ 代码（碳隐式、杂原子标签 NH₂/OH/F、单/双/三键、交替双键苯环，符合中国试卷画法）→ 每分子一个 `\documentclass{standalone}` → xelatex → 13 个裁切 PDF + catalog 总览（`smiles_pdf/`）。
+
+**闭环验证**（step5）：渲染 PDF → PNG（pymupdf 300dpi）→ 回传 unidepict `/v1/recognize` → RDKit 规范化对比往返 SMILES。**最终 13/13 化学保真**（12 严格 MATCH + 1 MATCH*：异烟腙仅多 `/C=N/` 立体标注，去立体后等价）。
+
+**调试过程中抓出的两个真实 bug**（对照实验 step6：RDKit 原生渲染能 MATCH 而 TikZ 版不能，从而定位为渲染侧问题）：
+1. **TikZ `shorten <` / `shorten >` 方向写反**：`shorten >` 缩短路径**终点**而非"编号较大的原子"。后果：标签端键线穿过 NH/OH 文字、缺口落在无标签碳端 → 内酰胺环被读开（mol_05）、CH₂OH 被读成独立 `.CO` 片段（mol_10）。修正后两者即 MATCH。
+2. **NH₂ 标签逻辑错误**：N 带 2 个 H 时误生成 `N$_{2}$`（形似氮气/重氮），异烟肼 `-NH-NH₂` 被读成 `[N-]=[N+]=N-`。修正为标准 skeletal 写法 `NH$_{2}$` 后 MATCH。
+
+**工具链备注**：`mol2chemfig` 已从 PyPI 消失（无法安装），故自行实现 SMILES→TikZ 转换（~150 行，rdkit + 手写生成器）；chemfig 底层即 TikZ，坐标直出最稳。

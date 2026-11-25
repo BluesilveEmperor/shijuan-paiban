@@ -1,0 +1,12 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[atom/.style={font=\small, inner sep=0.6pt}]
+  \node[atom] (a0) at (-0.71,0.14) {O};
+  \coordinate (a1) at (-0.00,-0.28);
+  \node[atom] (a2) at (0.71,0.14) {OH};
+  \draw[line width=0.9pt, shorten <=3.5pt, double, double distance=2.2pt] (a0) -- (a1);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a1) -- (a2);
+\end{tikzpicture}
+\end{document}

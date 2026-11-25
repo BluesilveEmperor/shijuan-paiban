@@ -1,0 +1,18 @@
+\begin{tikzpicture}[atom/.style={font=\small, inner sep=0.6pt}]
+  \coordinate (a0) at (-2.18,-0.12);
+  \coordinate (a1) at (-1.42,0.19);
+  \node[atom] (a2) at (-0.76,-0.31) {O};
+  \coordinate (a3) at (0.00,-0.00);
+  \node[atom] (a4) at (0.11,0.82) {O};
+  \coordinate (a5) at (0.65,-0.50);
+  \coordinate (a6) at (1.42,-0.19);
+  \node[atom] (a7) at (2.18,0.12) {N};
+  \draw[line width=0.9pt] (a0) -- (a1);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a1) -- (a2);
+  \draw[line width=0.9pt, shorten <=3.5pt] (a2) -- (a3);
+  \draw[line width=0.9pt, shorten >=3.5pt, double, double distance=2.2pt] (a3) -- (a4);
+  \draw[line width=0.9pt] (a3) -- (a5);
+  \draw[line width=0.9pt] (a5) -- (a6);
+  \draw[line width=0.9pt, shorten >=3.5pt, double, double distance=2.2pt] (a6) -- (a7);
+  \draw[line width=0.9pt, shorten >=3.5pt] (a6) -- (a7);
+\end{tikzpicture}
