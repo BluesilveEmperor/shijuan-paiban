@@ -1,0 +1,1081 @@
+{
+  "1120c2ddefea5a3121eb04976860491121baf7466e002b0da945bcd3d5f96305.jpg": {
+    "request_id": "req_43e027bf47b73745dabe7969",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      948,
+      84
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0165,
+      "total_seconds": 0.017
+    }
+  },
+  "36b442d563b353e62b63c9bdbc979e2ad639a24fc6b838055eb38124872ed264.jpg": {
+    "request_id": "req_e8cf8ec862429b4c7388ca90",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      418,
+      312
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0168,
+      "total_seconds": 0.018
+    }
+  },
+  "45e37bf90f87c6ad43ac4569ff12d5cd4747bb16770e88b35b6a207a041d1fb1.jpg": {
+    "request_id": "req_134f51667822f5bc8ee16025",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      1215,
+      204
+    ],
+    "count": 3,
+    "regions": [
+      {
+        "bbox": [
+          0,
+          8,
+          86,
+          185
+        ],
+        "detection_score": 0.877983570098877,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "O=Cc1ccc(F)cc1",
+          "smiles": "O=Cc1ccc(F)cc1",
+          "structure": {
+            "smiles": "O=Cc1ccc(F)cc1",
+            "formula": "C7H5FO",
+            "molecular_weight": 124.114,
+            "exact_mass": 124.03244,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 9,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "UOQXIWFBQSVDPP-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "O=Cc1ccc(F)cc1",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              86,
+              177
+            ],
+            "prompt_tokens": 392,
+            "completion_tokens": 10,
+            "inference_seconds": 0.6375,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.663
+          }
+        }
+      },
+      {
+        "bbox": [
+          794,
+          0,
+          973,
+          83
+        ],
+        "detection_score": 0.8914654850959778,
+        "index": 2,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "CCOC(=O)CC#N",
+          "smiles": "CCOC(=O)CC#N",
+          "structure": {
+            "smiles": "CCOC(=O)CC#N",
+            "formula": "C5H7NO2",
+            "molecular_weight": 113.116,
+            "exact_mass": 113.04768,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 8,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "ZIUSEGSNTOUIPT-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "CCOC(=O)CC#N",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              179,
+              83
+            ],
+            "prompt_tokens": 392,
+            "completion_tokens": 10,
+            "inference_seconds": 0.598,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.612
+          }
+        }
+      },
+      {
+        "bbox": [
+          975,
+          8,
+          1215,
+          158
+        ],
+        "detection_score": 0.8241062760353088,
+        "index": 3,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "CCOC(=O)CC(c1ccc(F)cc1)C(C#N)C(=O)OCC",
+          "smiles": "CCOC(=O)CC(c1ccc(F)cc1)C(C#N)C(=O)OCC",
+          "structure": {
+            "smiles": "CCOC(=O)CC(c1ccc(F)cc1)C(C#N)C(=O)OCC",
+            "formula": "C16H18FNO4",
+            "molecular_weight": 307.321,
+            "exact_mass": 307.12199,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 22,
+            "stereo_centers": 2,
+            "unassigned_stereo": 2,
+            "inchikey": "MHGHQXGVKZMRJH-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "CCOC(=O)CC(c1ccc(F)cc1)C(C#N)C(=O)OCC",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              240,
+              150
+            ],
+            "prompt_tokens": 398,
+            "completion_tokens": 28,
+            "inference_seconds": 1.51,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 1.515
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0176,
+      "total_seconds": 2.159
+    }
+  },
+  "4afb5b0a9dbf370c2ac274e2cf2962bf9c70fad8a53a0c44f74ab91ef1d93237.jpg": {
+    "request_id": "req_957a24692dad892e45515bf9",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      671,
+      149
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0062,
+      "total_seconds": 0.008
+    }
+  },
+  "576d4d57e32a3ab2b2c09495ce5c7526bc40e79228f2437fbb4621f182b9d9cc.jpg": {
+    "request_id": "req_fcd4aa9d5c648d68820f502c",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      678,
+      426
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0079,
+      "total_seconds": 0.009
+    }
+  },
+  "5b1a0a2706289b6d90ff13fcfa11db25badf8141bb96d08d7f02d3932fab94b4.jpg": {
+    "request_id": "req_bdf1ddfc6264c544ee1a0fba",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      120,
+      142
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.015,
+      "total_seconds": 0.016
+    }
+  },
+  "5b640ac4b3814a7a79818522e2dcbc4bd68fba856dc291aa4428c2c35db76988.jpg": {
+    "request_id": "req_58eefce6d48323a88e8fdbcd",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      1037,
+      215
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0071,
+      "total_seconds": 0.008
+    }
+  },
+  "738b541abbb8cd54add0a1d59339191a16fc871e6fd276cc68c3725d64dd45b7.jpg": {
+    "request_id": "req_03bbbf7ecff83986b5891b5e",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      937,
+      334
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0174,
+      "total_seconds": 0.018
+    }
+  },
+  "73bdc172074a3c1b05745710dc9f073a656627d4cf8ec1b4842e90d54a9bd00e.jpg": {
+    "request_id": "req_4cbd4a18603f1d7db26674f5",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      556,
+      290
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0169,
+      "total_seconds": 0.018
+    }
+  },
+  "966d012d50b1db3f4677e71e7164719f1bc093c440abfc747a5e0d4c12b2a64f.jpg": {
+    "request_id": "req_f389a114b80e5d75c6cbb6c0",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      1151,
+      212
+    ],
+    "count": 2,
+    "regions": [
+      {
+        "bbox": [
+          662,
+          33,
+          848,
+          134
+        ],
+        "detection_score": 0.8470777869224548,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "Oc1ccc2c(c1)OCO2",
+          "smiles": "Oc1ccc2c(c1)OCO2",
+          "structure": {
+            "smiles": "Oc1ccc2c(c1)OCO2",
+            "formula": "C7H6O3",
+            "molecular_weight": 138.122,
+            "exact_mass": 138.03169,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 10,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "LUSZGTFNYDARNI-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "Oc1ccc2c(c1)OCO2",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              186,
+              101
+            ],
+            "prompt_tokens": 391,
+            "completion_tokens": 11,
+            "inference_seconds": 0.7096,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.732
+          }
+        }
+      },
+      {
+        "bbox": [
+          822,
+          0,
+          1151,
+          190
+        ],
+        "detection_score": 0.9222275018692017,
+        "index": 2,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "O=C1CC(c2ccc(F)cc2)C(COc2ccc3c(c2)OCO3)CN1",
+          "smiles": "O=C1CC(c2ccc(F)cc2)C(COc2ccc3c(c2)OCO3)CN1",
+          "structure": {
+            "smiles": "O=C1CC(c2ccc(F)cc2)C(COc2ccc3c(c2)OCO3)CN1",
+            "formula": "C19H18FNO4",
+            "molecular_weight": 343.354,
+            "exact_mass": 343.12199,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 25,
+            "stereo_centers": 2,
+            "unassigned_stereo": 2,
+            "inchikey": "CJSSSTZFSUNNJL-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "O=C1CC(c2ccc(F)cc2)C(COc2ccc3c(c2)OCO3)CN1",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              329,
+              190
+            ],
+            "prompt_tokens": 391,
+            "completion_tokens": 28,
+            "inference_seconds": 1.515,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 1.53
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0068,
+      "total_seconds": 1.552
+    }
+  },
+  "a9043c41c519b8da9a2ae66a8063edeb3a080703c4aa411c1e04f73b4df55bac.jpg": {
+    "request_id": "req_fb90ad8b9c128e7bccdb3f46",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      253,
+      87
+    ],
+    "count": 1,
+    "regions": [
+      {
+        "bbox": [
+          0,
+          0,
+          253,
+          87
+        ],
+        "detection_score": 0.9220119714736938,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "O=C(Cl)(=O)OC(=O)(=O)=O",
+          "smiles": "O=C(=O)(Cl)OC(=O)(=O)=O",
+          "structure": {
+            "smiles": "O=C(=O)(Cl)OC(=O)(=O)=O",
+            "formula": null,
+            "molecular_weight": null,
+            "exact_mass": null,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 9,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": null,
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": false,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "needs_review",
+            "chemical_issues": [
+              {
+                "type": "AtomValenceException",
+                "message": "Explicit valence for atom # 1 C, 6, is greater than permitted",
+                "atom_indices": [
+                  1
+                ]
+              },
+              {
+                "type": "AtomValenceException",
+                "message": "Explicit valence for atom # 5 C, 7, is greater than permitted",
+                "atom_indices": [
+                  5
+                ]
+              }
+            ],
+            "raw_output": "O=C(Cl)(=O)OC(=O)(=O)=O",
+            "warnings": [
+              "化学检查未通过：已保留可编辑候选，请核对标记的原子和键后再使用。"
+            ]
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              253,
+              87
+            ],
+            "prompt_tokens": 398,
+            "completion_tokens": 17,
+            "inference_seconds": 0.7377,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.771
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0154,
+      "total_seconds": 0.79
+    }
+  },
+  "c4eed43bdefff60ba4a144d1a939282240a023241caaa642580616d6836e8845.jpg": {
+    "request_id": "req_6edbd5edce9c419ed99241a3",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      203,
+      126
+    ],
+    "count": 1,
+    "regions": [
+      {
+        "bbox": [
+          0,
+          0,
+          203,
+          126
+        ],
+        "detection_score": 0.9465832114219666,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "CC(=O)Oc1ccccc1C(=O)O",
+          "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "structure": {
+            "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+            "formula": "C9H8O4",
+            "molecular_weight": 180.159,
+            "exact_mass": 180.04226,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 13,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "CC(=O)Oc1ccccc1C(=O)O",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              203,
+              126
+            ],
+            "prompt_tokens": 398,
+            "completion_tokens": 17,
+            "inference_seconds": 0.6913,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.713
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0054,
+      "total_seconds": 0.722
+    }
+  },
+  "c88ade634711848c80f3d9d0e906779df2df582aa080a057ad78b45f5749be89.jpg": {
+    "request_id": "req_ad204dd18dd5dc0e666ef94f",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      1007,
+      228
+    ],
+    "count": 3,
+    "regions": [
+      {
+        "bbox": [
+          2,
+          65,
+          255,
+          177
+        ],
+        "detection_score": 0.9158273935317993,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "NNC(=O)c1ccncc1",
+          "smiles": "NNC(=O)c1ccncc1",
+          "structure": {
+            "smiles": "NNC(=O)c1ccncc1",
+            "formula": "C6H7N3O",
+            "molecular_weight": 137.142,
+            "exact_mass": 137.05891,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 10,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "QRXWMOHMRWLFEY-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "NNC(=O)c1ccncc1",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              253,
+              112
+            ],
+            "prompt_tokens": 402,
+            "completion_tokens": 12,
+            "inference_seconds": 0.5682,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.595
+          }
+        }
+      },
+      {
+        "bbox": [
+          280,
+          0,
+          524,
+          142
+        ],
+        "detection_score": 0.9317514896392822,
+        "index": 2,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "COc1cc(C=O)ccc1O",
+          "smiles": "COc1cc(C=O)ccc1O",
+          "structure": {
+            "smiles": "COc1cc(C=O)ccc1O",
+            "formula": "C8H8O3",
+            "molecular_weight": 152.149,
+            "exact_mass": 152.04734,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 11,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "MWOOGOJBHIARFG-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "COc1cc(C=O)ccc1O",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              244,
+              142
+            ],
+            "prompt_tokens": 391,
+            "completion_tokens": 12,
+            "inference_seconds": 0.7,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.719
+          }
+        }
+      },
+      {
+        "bbox": [
+          549,
+          68,
+          1007,
+          228
+        ],
+        "detection_score": 0.9012147784233093,
+        "index": 3,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "COc1cc(C=NNC(=O)c2ccncc2)ccc1O",
+          "smiles": "COc1cc(C=NNC(=O)c2ccncc2)ccc1O",
+          "structure": {
+            "smiles": "COc1cc(C=NNC(=O)c2ccncc2)ccc1O",
+            "formula": "C14H13N3O3",
+            "molecular_weight": 271.276,
+            "exact_mass": 271.09569,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 20,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "PSWOBQSIXLVPDV-CXUHLZMHSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "COc1cc(C=NNC(=O)c2ccncc2)ccc1O",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              458,
+              160
+            ],
+            "prompt_tokens": 398,
+            "completion_tokens": 22,
+            "inference_seconds": 0.8984,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.94
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0074,
+      "total_seconds": 1.559
+    }
+  },
+  "ca6156b96740cedad0053170b53a93ddc4b9ebc2804eb4e7224ca25a920c7d43.jpg": {
+    "request_id": "req_e6ce0d953a264373fc6b6be2",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      146,
+      95
+    ],
+    "count": 1,
+    "regions": [
+      {
+        "bbox": [
+          0,
+          0,
+          146,
+          95
+        ],
+        "detection_score": 0.8280199766159058,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "CC1(C)CCCCC1CO",
+          "smiles": "CC1(C)CCCCC1CO",
+          "structure": {
+            "smiles": "CC1(C)CCCCC1CO",
+            "formula": "C9H18O",
+            "molecular_weight": 142.242,
+            "exact_mass": 142.13577,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 10,
+            "stereo_centers": 1,
+            "unassigned_stereo": 1,
+            "inchikey": "VVKRYMZRTWFBMG-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "CC1(C)CCCCC1CO",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              146,
+              95
+            ],
+            "prompt_tokens": 398,
+            "completion_tokens": 9,
+            "inference_seconds": 0.4766,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.496
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0055,
+      "total_seconds": 0.504
+    }
+  },
+  "d3295eb12506172838844f7fe064881741eaf1afba82ada532e352a76d29af3b.jpg": {
+    "request_id": "req_8390db5c0f9e39addd93265d",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      395,
+      312
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0159,
+      "total_seconds": 0.017
+    }
+  },
+  "d3eb8b39a3b42e4fadfa249ed16e7244a17740815ef4ac1a389c335c5bfee54a.jpg": {
+    "request_id": "req_2574ca9101cca693f1cef569",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      1120,
+      126
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0164,
+      "total_seconds": 0.017
+    }
+  },
+  "dc92fe7ca35376de6e21e08a1e1637963e0a4cc8b12d9e3cf92fbb8761209f18.jpg": {
+    "request_id": "req_30535a3c73171ae354baacdc",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      665,
+      112
+    ],
+    "count": 3,
+    "regions": [
+      {
+        "bbox": [
+          21,
+          4,
+          82,
+          104
+        ],
+        "detection_score": 0.8904861211776733,
+        "index": 1,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "Oc1ccccc1",
+          "smiles": "Oc1ccccc1",
+          "structure": {
+            "smiles": "Oc1ccccc1",
+            "formula": "C6H6O",
+            "molecular_weight": 94.113,
+            "exact_mass": 94.04186,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 7,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "ISWSIDIOOBJBQZ-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "Oc1ccccc1",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              61,
+              100
+            ],
+            "prompt_tokens": 380,
+            "completion_tokens": 6,
+            "inference_seconds": 0.39,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.411
+          }
+        }
+      },
+      {
+        "bbox": [
+          163,
+          0,
+          238,
+          53
+        ],
+        "detection_score": 0.8575268387794495,
+        "index": 2,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "O=CO",
+          "smiles": "O=CO",
+          "structure": {
+            "smiles": "O=CO",
+            "formula": "CH2O2",
+            "molecular_weight": 46.025,
+            "exact_mass": 46.00548,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 3,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "BDAGIHXWWSANSR-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "O=CO",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              75,
+              53
+            ],
+            "prompt_tokens": 386,
+            "completion_tokens": 4,
+            "inference_seconds": 0.3817,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.411
+          }
+        }
+      },
+      {
+        "bbox": [
+          363,
+          6,
+          544,
+          112
+        ],
+        "detection_score": 0.9273996353149414,
+        "index": 3,
+        "recognition": {
+          "model": "UnDepict",
+          "output_format": "smiles",
+          "raw_output": "OCc1cccc(O)c1",
+          "smiles": "OCc1cccc(O)c1",
+          "structure": {
+            "smiles": "OCc1cccc(O)c1",
+            "formula": "C7H8O2",
+            "molecular_weight": 124.139,
+            "exact_mass": 124.05243,
+            "charge": 0,
+            "components": 1,
+            "atom_count": 9,
+            "stereo_centers": 0,
+            "unassigned_stereo": 0,
+            "inchikey": "OKVJCVWFVRATSG-UHFFFAOYSA-N",
+            "has_wildcards": false,
+            "sgroups": 0,
+            "stereo_groups": 0,
+            "complex_stereo": false,
+            "smiles_complete": true,
+            "variable_labels": {},
+            "parse_status": "graph_available",
+            "editable": true,
+            "chemical_validity": "valid",
+            "chemical_issues": [],
+            "raw_output": "OCc1cccc(O)c1",
+            "warnings": []
+          },
+          "definitions": null,
+          "scaffold": null,
+          "parse_error": null,
+          "check": null,
+          "usage": {
+            "image_size": [
+              181,
+              106
+            ],
+            "prompt_tokens": 391,
+            "completion_tokens": 8,
+            "inference_seconds": 0.3673,
+            "adapter_load_seconds": 0.0,
+            "total_seconds": 0.383
+          }
+        }
+      }
+    ],
+    "usage": {
+      "detection_seconds": 0.0055,
+      "total_seconds": 0.806
+    }
+  },
+  "f37d9725a56219f4193841391b7c463cce219d4ddd0dda8b8fdf7fcce7983ebf.jpg": {
+    "request_id": "req_0d8aa98720afad8a397152de",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      971,
+      417
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0194,
+      "total_seconds": 0.02
+    }
+  },
+  "ff7149b5a1995b7fc9ecfb4115b2541ad1277dfe5d28d3ceff5e64f0d5cac113.jpg": {
+    "request_id": "req_ac0e4cb6751b037a7a975f71",
+    "detector": "MolDetv2-General",
+    "confidence_threshold": 0.5,
+    "dimensions": [
+      404,
+      410
+    ],
+    "count": 0,
+    "regions": [],
+    "usage": {
+      "detection_seconds": 0.0178,
+      "total_seconds": 0.019
+    }
+  }
+}
