@@ -1,0 +1,12 @@
+# AI 助手会话记忆与工具目录
+.workbuddy/
+.workbuddy-ai/
+.deveco/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX/构建中间产物
+_build/
