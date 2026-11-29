@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 r"""render_english.py — 英语试卷 IR（english.json）→ LaTeX 确定性渲染器
 
-与数学 ``render_tex.py`` 的区别：不做排版决策（列数、题号、答题空间都由 IR 给定），
+不做排版决策（列数、题号、答题空间都由 IR 给定），
 只把块直译成 ``英语试卷.cls`` / ``英语试卷.sty`` 的命令；校验只告警不擅改。
 
 配套 ``tex2english.py``：52 套成品 tex → IR → tex 可逐字节往返。

@@ -85,8 +85,8 @@ def report(res, verbose=True):
         ok = False
         chars = "、".join(f"{c}×{n}" if n > 1 else c for c, n in res["missing"].items())
         print(f"[FAIL] 缺字形 {len(res['missing'])} 种（字会直接消失）：{chars}")
-        print("       处置：换覆盖更全的字体（ywexam 已按 SimSun→Noto Serif CJK SC 回退），"
-              "或单字用 \\fullglyph{字}")
+        print("       处置：换覆盖更全的字体（英语卷已按 SimSun→Noto Serif CJK SC 回退），"
+              "或改用同义字形")
     if res["errors"]:
         ok = False
         print(f"[FAIL] 报错 {len(res['errors'])} 条：")

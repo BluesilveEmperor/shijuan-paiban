@@ -3,6 +3,7 @@
 *.out
 *.toc
 *.synctex.gz
+_build/
 
 # 编译产物：PDF 通常不提交，但模板预览 PDF 需要保留
 *.pdf

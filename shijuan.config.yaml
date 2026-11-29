@@ -3,7 +3,7 @@
 #  学科差异（答题卡命名、MD 输出目录、日志分支、默认卷名、必备宏包）
 #  见 scripts/subject.py；此处只需指定学科 key。
 #
-#  覆盖优先级：环境变量 SHIJUAN_SUBJECT > 本文件 > math
+#  覆盖优先级：环境变量 SHIJUAN_SUBJECT > 本文件 > english
 # ============================================================================
 
-subject: english       # math | chinese | english（english 分支默认英语）
+subject: english       # english 分支仅支持英语

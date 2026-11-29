@@ -1,8 +1,11 @@
 # 英语试卷分支（english）
 
-> 从 `chinese`（`3d81334`，全仓库按学科与职能重组后的结构）切出。
-> **当前是骨架分支**：模板、答题卡、52 套基准样本已入库；自动转排流水线尚未实现。
-> 数学 `paper.json` 与语文 `chinese.json` 的 IR/渲染器都不适用于英语。
+> **本分支只保留英语学科**：数学/语文的模板、渲染器、规则与样本已于
+> `chore(english): 清理非英语模板与脚本` 提交中移除（清理前快照见 tag
+> `pre-english-cleanup`）。`shijuan.config.yaml` 固定 `subject: english`，
+> `scripts/subject.py` 只保留英语档案。
+>
+> 模板、答题卡、52 套基准样本、MD→IR→TeX 流水线与 Word 模板均已入库。
 
 ## 学科开关
 
@@ -133,13 +136,12 @@ python tests/test_english_roundtrip.py --compile
 - **52/52 套成品 tex 逐字节往返一致**；A 层 5 套渲染结果均可独立 XeLaTeX 编译。
   校验器对题号缺号/填空缺号只告警，不自动补题（EC-006 / EC-016）。
 
-## 与现有流水线的边界
+## 与其它学科分支的边界
 
-- 数学：`paper.json` + `render_tex.py`；语文：`chinese.json` + `render_chinese.py`。**都不适用于英语。**
-- `scripts/ops/batch_chinese.py`、`scripts/render/md2chinese.py`、`tex2chinese.py` 禁止用于英语卷。
-- `scripts/render/gen_answer_sheet.py` 的题量解析按数学结构实现，英语卷暂用
-  `templates/english/answer-sheet/` 独立答题卡模板，不接通用生成器。
-- `rules/layout.yaml` 尚无英语规则域；英语排版规则目前以 cls/sty 与 52 份成品 tex 为准。
+- 本分支**不再包含**数学 `paper.json` / 语文 `chinese.json` 的 IR 与渲染器；
+  这些内容位于 `math` / `chinese` 分支，互不合并（四个分支无共同祖先）。
+- 英语卷统一走 `english.json` + `render_english.py`，答题卡使用
+  `templates/english/answer-sheet/` 独立模板，不接通用答题卡生成器。
 
 ## 实施路线
 
@@ -153,12 +155,13 @@ python tests/test_english_roundtrip.py --compile
 5. ✅ 答案卷流水线：`md2english_answer.py`（答案 OCR → 答案 IR）+ `render_english.py`
    支持答案块（`\answertitle` / `\answerline` / `\blankanswer` / `\writingtitle`）；
    `batch_english.py` 批量流水线（试题 + 答案，OCR → IR → tex → PDF）。
+6. ✅ Word 模板与 LaTeX→docx 管线：`scripts/word/`（模板生成、TikZ/PDF→600DPI PNG、
+   pandoc→OMML），产物在 `templates/word/english/`。
 
 待办：
 
-6. 补图片提取与 `\includegraphics` 规则，把 14/26/40 纳入基准。
-7. 适配答题卡题量解析，补 `rules/layout.yaml` 英语规则域 + `evals/evals.json` 英语用例。
-8. 分流 SKILL.md：用户说「英语」时直接走英语分支，不落到数学/语文流程。
+7. 补图片提取与 `\includegraphics` 规则，把 14/26/40 纳入基准。
+8. Word 模板的像素级版式复核（需在 Word/WPS 中目视比对）。
 
 ## OCR Markdown → IR 流水线（md2english）
 
@@ -262,5 +265,4 @@ OCR 走 MinerU 云端 API（单份约 35-45 秒），52 套 ×2 约 60-80 分钟
 - `tests/test_answer_english.py`：答案解析器（卷头/答案组/多词语法填空/范文/听力原文/
   水印清洗）、答案块渲染与批量流水线纯逻辑（manifest 映射/命名/dry-run）。
 - `python scripts/render/eval_md2english.py`：随时查看当前 52 套保真度指标。
-- `python tests/run_all.py` 一键回归；`run_all.py` 对非学科测试固定 `SHIJUAN_SUBJECT=math`，
-  因此 `subject: english` 不会影响既有用例。
+- `python tests/run_all.py` 一键回归；`run_all.py` 统一设置 `SHIJUAN_SUBJECT=english`。

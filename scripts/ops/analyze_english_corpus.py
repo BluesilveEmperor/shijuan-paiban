@@ -11,7 +11,7 @@
     python scripts/ops/analyze_english_corpus.py --check    # 额外跑已沉淀的不变量门禁
     python scripts/ops/analyze_english_corpus.py --stdout   # 只打印，不写文件
 
-只依赖标准库。规则 ID 前缀 EC（English Corpus），与 rules/layout.yaml 的规则域互不冲突。
+只依赖标准库。规则 ID 前缀 EC（English Corpus），与本分支的英语排版规则一一对应。
 """
 
 from __future__ import annotations
