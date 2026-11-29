@@ -67,7 +67,20 @@
       },
       "compile": "xelatex ×2（lastpage 页脚总页数）",
       "fixtures": "evals/fixtures_english/manifest.json",
-      "status": "active：模板、52 套基准样本与 MD→IR→TeX 流水线均已入库"
+      "status": "active：模板、52 套基准样本与 MD→IR→TeX 流水线均已入库",
+      "word": {
+        "dir": "word/english",
+        "reference": "reference.docx",
+        "templates": {
+          "student": "word/english/paper_student.docx",
+          "answers": "word/english/paper_answers.docx",
+          "answer_sheet_barcode": "word/english/answer_sheet_barcode.docx",
+          "answer_sheet_id": "word/english/answer_sheet_id.docx"
+        },
+        "converter": "scripts/word/tex2docx.py",
+        "builder": "scripts/word/build_templates.py",
+        "note": "Word 模板由 LaTeX 版式反向生成，见 templates/word/README.md"
+      }
     }
   }
 }
