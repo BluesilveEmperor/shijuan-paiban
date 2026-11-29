@@ -41,6 +41,8 @@ def _replace_grid(doc, paragraph, block: dict, profile) -> int:
     text_w = profile.page.text_width_cm
     widths = [text_w / cols] * cols
     table = _insert_table_after(paragraph, doc, rows, cols, widths)
+    if block.get("indent_cm"):
+        docxutil.set_table_indent(table, float(block["indent_cm"]))
     labels = block.get("labels") or "A"
     base = ord(labels[0]) if labels else ord("A")
     idx = 0
@@ -65,6 +67,8 @@ def _replace_cloze(doc, paragraph, block: dict, profile) -> int:
     text_w = profile.page.text_width_cm
     widths = [1.1] + [(text_w - 1.1) / 4] * 4
     table = _insert_table_after(paragraph, doc, 1, 5, widths)
+    if block.get("indent_cm"):
+        docxutil.set_table_indent(table, float(block["indent_cm"]))
     no = block.get("no", "")
     docxutil.write_cell(table.cell(0, 0), f"{no}." if no else "",
                         latin=profile.fonts.latin, cjk=profile.fonts.cjk,
@@ -76,6 +80,33 @@ def _replace_cloze(doc, paragraph, block: dict, profile) -> int:
                             latin=profile.fonts.latin, cjk=profile.fonts.cjk,
                             size_pt=profile.fonts.size_pt,
                             line_pt=profile.fonts.line_pt)
+    return 1
+
+
+def _replace_table(doc, paragraph, block: dict, profile) -> int:
+    rows = block.get("rows") or []
+    if not rows:
+        return 0
+    cols = max(len(r) for r in rows)
+    text_w = profile.page.text_width_cm
+    widths = [text_w / cols] * cols
+    table = _insert_table_after(paragraph, doc, len(rows), cols, widths)
+    for r, row in enumerate(rows):
+        for c in range(cols):
+            text = row[c] if c < len(row) else ""
+            docxutil.write_cell(table.cell(r, c), text,
+                                latin=profile.fonts.latin, cjk=profile.fonts.cjk,
+                                size_pt=profile.fonts.size_pt,
+                                line_pt=profile.fonts.line_pt)
+    return 1
+
+
+def _replace_rule(doc, paragraph, block: dict, profile) -> int:
+    p = doc.add_paragraph()
+    docxutil.set_paragraph_border_bottom(p, sz_eighth_pt=8, color="000000")
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    paragraph._p.addnext(p._p)
     return 1
 
 
@@ -116,6 +147,12 @@ def apply(docx_path: Path, blocks: list[dict], profile,
             replaced["cloze"] += _replace_cloze(doc, paragraph, block, profile)
         elif block["type"] == "writing":
             replaced["writing"] += _replace_writing(doc, paragraph, block, profile)
+        elif block["type"] == "table":
+            replaced["table"] = replaced.get("table", 0) + _replace_table(
+                doc, paragraph, block, profile)
+        elif block["type"] == "rule":
+            replaced["rule"] = replaced.get("rule", 0) + _replace_rule(
+                doc, paragraph, block, profile)
         parent = paragraph._p.getparent()
         parent.remove(paragraph._p)
     leftover = [p.text for p in doc.paragraphs if "@@" in p.text]

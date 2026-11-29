@@ -328,6 +328,16 @@ def set_table_borders(table, val: str = "none", sz: float = 4,
         el.set(qn("w:color"), color)
 
 
+def set_table_indent(table, indent_cm: float) -> None:
+    tbl_pr = table._tbl.tblPr
+    ind = tbl_pr.find(qn("w:tblInd"))
+    if ind is None:
+        ind = OxmlElement("w:tblInd")
+        _insert_tblpr(tbl_pr, ind)
+    ind.set(qn("w:w"), str(units.cm_to_twips(indent_cm)))
+    ind.set(qn("w:type"), "dxa")
+
+
 def disable_table_look(table) -> None:
     """关闭首行/首列条件格式（pandoc 默认表样式会给首行加下边框）。"""
     tbl_pr = table._tbl.tblPr
