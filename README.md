@@ -75,6 +75,31 @@ echo "token: '你的API密钥'" > ~/.mineru/config.yaml
 
 **流程**：检查 MinerU 配置 → MinerU SDK 提取 Markdown+图片 → 模板排版 → 编译验证
 
+### 编译（scripts/build.py）
+
+`build.py` 是 `build_zhuanti_zhoukan.bat` / `run_build.bat` 的 Python 版本：自动探测 xelatex、
+中间产物统一写入 `_build/`、连编两遍、检查 `!` 错误与 `Overfull \hbox`、彩色进度条、退出码判成败。
+
+```bash
+# 模板模式：编译 templates/<type>_<version>.tex，输出 <work>/<name>_<version>.pdf
+python scripts/build.py --work . --name week5_math --type zhoukan --version all
+python scripts/build.py --work out --name 2025-06 --type zhuanti --version student
+
+# 通用模式：编译当前目录（或指定）的 .tex
+python scripts/build.py
+python scripts/build.py templates/zhuanti_student.tex --times 3
+python scripts/build.py --keep-build          # 保留 _build/ 与 .log 排查
+```
+
+```
+[OK] xelatex: D:\texlive\2026\bin\windows\xelatex.EXE
+编译 week5_math（zhoukan，版本 student,teacher,onepage）
+  [OK]   zhoukan_student             4 页 -> out/week5_math_student.pdf
+  [OK]   zhoukan_teacher             5 页 -> out/week5_math_teacher.pdf
+  [OK]   zhoukan_onepage             2 页 -> out/week5_math_onepage.pdf
+完成：3/3 成功
+```
+
 ## 工作流概览
 
 ```
