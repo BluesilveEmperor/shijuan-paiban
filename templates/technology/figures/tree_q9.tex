@@ -1,0 +1,21 @@
+% 第 9 题：二叉树（根 5；左 4→3；右 9→6→8）TikZ 重绘
+\begin{tikzpicture}[
+  font=\small,
+  every node/.style={circle, draw, minimum size=7mm, inner sep=0pt},
+  edge from parent/.style={draw},
+  level distance=13mm,
+  sibling distance=22mm,
+]
+  \node {5}
+    child {node {4}
+      child {node {3}}
+      child[missing]
+    }
+    child {node {9}
+      child {node {6}
+        child[missing]
+        child {node {8}}
+      }
+      child[missing]
+    };
+\end{tikzpicture}

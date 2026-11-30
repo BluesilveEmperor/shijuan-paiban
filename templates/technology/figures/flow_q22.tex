@@ -1,0 +1,64 @@
+% 第 22 题：智能物联杀虫系统 定制流程图（TikZ 重绘）
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, minimum width=2.4cm, minimum height=0.62cm,
+              align=center, inner sep=2pt},
+  sb/.style={draw, minimum width=1.9cm, minimum height=0.62cm,
+             align=center, inner sep=2pt},
+  dec/.style={draw, diamond, aspect=2.4, align=center, inner sep=1pt},
+  arr/.style={-{Stealth[length=3.5pt]}},
+]
+  % ── 入口 ──
+  \node[sb] (ph) at (-1.5, 8.9) {用户手机进入};
+  \node[sb] (pc) at (1.5, 8.9)  {用户电脑进入};
+  \node[box] (login) at (0, 7.9) {网络终端登陆};
+  \draw[arr] (ph.south) -- (ph.south |- 0, 8.35) -- (0, 8.35) -- (login.north);
+  \draw[arr] (pc.south) -- (pc.south |- 0, 8.35) -- (0, 8.35);
+
+  \node[box] (cus) at (0, 6.9) {选择定制};
+  \draw[arr] (login) -- (cus);
+
+  % ── 并行四选 ──
+  \node[sb] (a1) at (-4.2, 5.6) {选择款式};
+  \node[sb] (a2) at (-1.4, 5.6) {选择工艺};
+  \node[sb] (a3) at (1.4, 5.6)  {选择材料};
+  \node[sb] (a4) at (4.2, 5.6)  {选择创新点};
+  \draw (cus.south) -- (0, 6.2);
+  \draw (-4.2, 6.2) -- (4.2, 6.2);
+  \draw[arr] (-4.2, 6.2) -- (a1.north);
+  \draw[arr] (-1.4, 6.2) -- (a2.north);
+  \draw[arr] (1.4, 6.2) -- (a3.north);
+  \draw[arr] (4.2, 6.2) -- (a4.north);
+
+  % ── 汇合 ──
+  \node[box] (confirm) at (0, 4.2) {用户确认};
+  \draw (-4.2, 4.75) -- (4.2, 4.75);
+  \draw[arr] (a1.south) -- (a1.south |- 0, 4.75);
+  \draw[arr] (a2.south) -- (a2.south |- 0, 4.75);
+  \draw[arr] (a3.south) -- (a3.south |- 0, 4.75);
+  \draw[arr] (a4.south) -- (a4.south |- 0, 4.75);
+  \draw[arr] (0, 4.75) -- (confirm.north);
+
+  % ── 主链 ──
+  \node[box] (pay)    at (0, 3.3) {付款};
+  \node[box] (order)  at (0, 2.5) {形成订单};
+  \node[box] (design) at (0, 1.7) {设计制作};
+  \node[dec] (check)  at (0, 0.7) {检验};
+  \draw[arr] (confirm) -- (pay);
+  \draw[arr] (pay) -- (order);
+  \draw[arr] (order) -- (design);
+  \draw[arr] (design) -- (check);
+
+  % ── 不合格回路 ──
+  \draw[arr] (check.west) -- (-1.2, 0.7) -- (-1.2, 1.7) -- (design.west);
+  \node[font=\scriptsize, above] at (-0.75, 0.72) {不合格};
+
+  % ── 合格支路 ──
+  \node[box] (logi) at (2.6, 0.7) {进入物流};
+  \node[box] (use)  at (5.2, 0.7) {产品使用};
+  \node[box] (svc)  at (5.2, 1.9) {售后服务};
+  \draw[arr] (check.east) -- (logi.west);
+  \node[font=\scriptsize, below] at (1.2, 0.52) {合格};
+  \draw[arr] (logi) -- (use);
+  \draw[arr] (svc) -- (use);
+\end{tikzpicture}
