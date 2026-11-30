@@ -69,29 +69,17 @@ PROFILE = SubjectProfile(
 )
 
 TEMPLATES = [
-    TemplateSpec(key="gaokao_student", file="math/gaokao_student.docx",
-                 title="高考数学试卷（学生版）"),
+    TemplateSpec(key="gaokao_paper", file="math/gaokao_paper.docx",
+                 title="高考数学试卷"),
     TemplateSpec(key="gaokao_answer", file="math/gaokao_answer.docx",
                  title="高考数学参考答案", answer_mode=True,
                  header_center="参考答案", head_rule_pt=0.4),
-    TemplateSpec(key="zhuanti_student", file="math/zhuanti_student.docx",
-                 title="专题卷（学生版）"),
-    TemplateSpec(key="zhuanti_teacher", file="math/zhuanti_teacher.docx",
-                 title="专题卷（教师版）", answer_mode=True),
-    TemplateSpec(key="zhuanti_onepage", file="math/zhuanti_onepage.docx",
-                 title="专题卷（每题一页）"),
-    TemplateSpec(key="zhoukan_student", file="math/zhoukan_student.docx",
-                 title="周练卷（学生版）"),
-    TemplateSpec(key="zhoukan_teacher", file="math/zhoukan_teacher.docx",
-                 title="周练卷（教师版）", answer_mode=True),
-    TemplateSpec(key="zhoukan_onepage", file="math/zhoukan_onepage.docx",
-                 title="周练卷（每题一页）"),
-    TemplateSpec(key="cuoti_student", file="math/cuoti_student.docx",
-                 title="错题订正（学生版）",
-                 page=PageSpec(top_cm=1.5, bottom_cm=1.5, left_cm=1.5,
-                               right_cm=1.5, header_cm=1.0, footer_cm=0.8)),
-    TemplateSpec(key="cuoti_teacher", file="math/cuoti_teacher.docx",
-                 title="错题订正（教师版）", answer_mode=True,
+    TemplateSpec(key="zhuanti", file="math/zhuanti.docx",
+                 title="专题卷"),
+    TemplateSpec(key="zhoukan", file="math/zhoukan.docx",
+                 title="周练卷"),
+    TemplateSpec(key="cuoti", file="math/cuoti.docx",
+                 title="错题订正",
                  page=PageSpec(top_cm=1.5, bottom_cm=1.5, left_cm=1.5,
                                right_cm=1.5, header_cm=1.0, footer_cm=0.8)),
     TemplateSpec(key="answer_sheet_19",
@@ -173,14 +161,14 @@ def build_sample(doc, spec: TemplateSpec, profile: SubjectProfile) -> None:
         _build_answer_sheet(doc, spec, key.rsplit("_", 1)[-1])
     elif key == "gaokao_answer":
         _build_gaokao_answer(doc)
-    elif key == "gaokao_student":
+    elif key.startswith("gaokao"):
         _build_gaokao(doc)
     elif key.startswith("zhuanti"):
-        _build_zhuanti(doc, teacher=spec.answer_mode, onepage=key.endswith("onepage"))
+        _build_zhuanti(doc)
     elif key.startswith("zhoukan"):
-        _build_zhoukan(doc, teacher=spec.answer_mode)
+        _build_zhoukan(doc)
     elif key.startswith("cuoti"):
-        _build_cuoti(doc, teacher=spec.answer_mode)
+        _build_cuoti(doc)
     else:
         _build_gaokao(doc)
 
@@ -226,7 +214,7 @@ def _build_gaokao_answer(doc) -> None:
     _add(doc, "答案行", "【详解】略。")
 
 
-def _build_zhuanti(doc, *, teacher: bool, onepage: bool = False) -> None:
+def _build_zhuanti(doc) -> None:
     _add(doc, "卷头标题", "专题：函数与导数")
     _info_table(doc, ["年级：高三", "日期：2025-11", "班级：", "姓名："])
     _rule(doc)
@@ -237,21 +225,10 @@ def _build_zhuanti(doc, *, teacher: bool, onepage: bool = False) -> None:
     _add(doc, "题型标题", "一、选择题（单选，每题 5 分）")
     _add(doc, "题目", "1. 已知集合 A = {x | x² − 3x + 2 = 0}，B = {0, 1, 2}，则 A ∪ B =")
     _options(doc, 4, ["{0}", "{0, 1, 2}", "{1, 2}", "{0, 1}"])
-    if teacher:
-        p = doc.add_paragraph(style="答案行")
-        docxutil.add_run(p, "【答案】", latin="Times New Roman", cjk="宋体",
-                         bold=True, color=RED)
-        docxutil.add_run(p, "B", latin="Times New Roman", cjk="宋体")
-        _add(doc, "答案行", "【解析】解方程得 A = {1, 2}，故 A ∪ B = {0, 1, 2}。")
-        _add(doc, "答案行", "【详解】本题考查集合的并集运算。")
-        _add(doc, "答案行", "【易错分析】注意 x² − 3x + 2 = 0 的根为 1, 2。")
-    else:
-        _answer_space(doc, 5.0)
-    if onepage:
-        doc.add_page_break()
+    _answer_space(doc, 5.0)
 
 
-def _build_zhoukan(doc, *, teacher: bool) -> None:
+def _build_zhoukan(doc) -> None:
     _add(doc, "卷头标题", "数学周练")
     _info_table(doc, ["日期：", "建议用时：45分钟", "班级：", "姓名："])
     _add(doc, "题目", "本周重点：函数的单调性与极值")
@@ -267,16 +244,10 @@ def _build_zhoukan(doc, *, teacher: bool) -> None:
     _add(doc, "题目", "6. 函数 f(x) = x³ − 3x 的极大值为 ＿＿＿＿＿＿")
     _add(doc, "题型标题", "四、解答题（共 1 小题）")
     _add(doc, "题目", "7.（12分）已知函数 f(x) = x³ − 3x² + 2，求其单调区间与极值。")
-    if teacher:
-        _add(doc, "答案行", "【答案】增区间 (−∞, 0)、(2, +∞)，减区间 (0, 2)；极大值 f(0) = 2，极小值 f(2) = −2。")
-        _add(doc, "答案行", "【解析】f′(x) = 3x² − 6x = 3x(x − 2)。")
-        _add(doc, "答案行", "【评分标准】求导 3 分，列表 4 分，结论 5 分。")
-        _add(doc, "答案行", "【周总结】含参讨论先定导函数零点，再列表判号。")
-    else:
-        _answer_space(doc, 2.5)
+    _answer_space(doc, 2.5)
 
 
-def _build_cuoti(doc, *, teacher: bool) -> None:
+def _build_cuoti(doc) -> None:
     _add(doc, "卷头标题", "错题订正专练")
     _info_table(doc, ["年级：高三", "日期：2025-11", "班级：", "姓名："],
                 extra="错题来源：")
@@ -288,14 +259,8 @@ def _build_cuoti(doc, *, teacher: bool) -> None:
                      latin="Times New Roman", cjk="宋体")
     _options(doc, 4, ["−2", "0", "2", "−1"])
     _add(doc, "说明", "错误解法：求导后未判断导数符号变化，直接取端点值。")
-    if teacher:
-        _add(doc, "答案行", "【错因分析】忽略导数在驻点两侧的符号变化。")
-        _add(doc, "答案行", "【正确解法】f′(x) = 3(x − 1)(x + 1)，x = 1 处由负变正，极小值 f(1) = −2。")
-        _add(doc, "答案行", "【方法总结】列表判号是求极值的必要步骤。")
-        _add(doc, "答案行", "【同类变式】求 f(x) = x³ − 3x² + 2 的极值。")
-    else:
-        _add(doc, "说明", "错因分析 / 正确解法 / 方法总结：")
-        _answer_space(doc, 5.0)
+    _add(doc, "说明", "错因分析 / 正确解法 / 方法总结：")
+    _answer_space(doc, 5.0)
 
 
 def _build_answer_sheet(doc, spec: TemplateSpec, preset: str) -> None:
