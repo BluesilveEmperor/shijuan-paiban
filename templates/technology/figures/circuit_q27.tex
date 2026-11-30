@@ -35,14 +35,14 @@
 
   % ── VT1 ──
   \draw (4.30,5.60) node[npn, anchor=B] (vt1) {};
-  \node[right, font=\scriptsize] at (4.55,5.22) {$VT_1$};
+  \node[right, font=\scriptsize] at (4.78,5.00) {$VT_1$};
   \draw (vt1.E) -- (4.30,4.95) node[ground] {};
   \draw (vt1.C) -- (4.30,6.10) -- (4.60,6.10);
 
   % ── R4：VT1 集电极 → VT2 发射极 ──
   \draw (4.60,6.10) -- (4.80,6.10);
   \draw (4.80,6.10) to[R] (5.70,6.10);
-  \node[below] at (5.25,5.94) {$R_4$};
+  \node[below] at (5.25,5.74) {$R_4$};
   \draw (5.70,6.10) -- (6.60,6.10) -- (6.60,6.20);
 
   % ── VT2 ──
