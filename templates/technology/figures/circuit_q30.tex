@@ -21,9 +21,9 @@
   \draw (3.40,5.00) rectangle (6.00,8.00);
   \node at (4.70,6.90) {IC1};
   \node[font=\scriptsize] at (4.70,6.35) {NE555};
-  \node[font=\scriptsize] at (3.18,7.52) {7};
-  \node[font=\scriptsize] at (3.18,6.92) {6};
-  \node[font=\scriptsize] at (3.18,6.32) {2};
+  \node[font=\scriptsize] at (3.25,7.54) {7};
+  \node[font=\scriptsize] at (3.25,7.04) {6};
+  \node[font=\scriptsize] at (3.25,6.54) {2};
   \node[font=\scriptsize, anchor=west] at (6.08,7.10) {3};
   \node[font=\scriptsize, anchor=east] at (4.00,8.16) {4};
   \node[font=\scriptsize, anchor=west] at (5.40,8.16) {8};
@@ -91,8 +91,8 @@
   \draw (13.80,5.00) rectangle (16.40,8.00);
   \node at (15.10,6.90) {IC2};
   \node[font=\scriptsize] at (15.10,6.35) {NE555};
-  \node[font=\scriptsize] at (13.58,7.12) {6};
-  \node[font=\scriptsize] at (13.58,6.52) {2};
+  \node[font=\scriptsize] at (13.68,7.30) {6};
+  \node[font=\scriptsize] at (13.68,6.84) {2};
   \node[font=\scriptsize, anchor=west] at (16.48,7.10) {3};
   \node[font=\scriptsize, anchor=east] at (14.40,8.16) {4};
   \node[font=\scriptsize, anchor=west] at (15.80,8.16) {8};
@@ -115,17 +115,19 @@
   \draw (18.10,7.0) -- (18.50,7.0) -- (18.50,6.40) -- (18.85,6.40);
 
   \draw (19.25,6.40) node[npn, anchor=B] (vt1) {};
-  \node[right, font=\scriptsize] at (19.32,6.05) {$VT_1$};
+  \node[left, font=\scriptsize] at (18.72,6.02) {$VT_1$};
   \draw (vt1.E) -- (19.25,5.70) node[ground] {};
   \draw (vt1.C) -- (19.25,7.10) -- (19.60,7.10);
 
-  % J2 线圈 + VD2
-  \draw (19.60,7.60) rectangle (20.10,6.60);
-  \node at (19.85,7.10) {$J_2$};
-  \draw (19.60,7.10) -- (19.60,7.60);
-  \draw (19.85,6.60) -- (19.85,5.90) node[ground] {};
-  \draw (20.10,7.60) -- (20.75,7.60) -- (20.75,7.30);
-  \draw (20.75,7.30) to[D] (20.75,6.90);
-  \node[right, font=\scriptsize] at (20.87,7.10) {$VD_2$};
-  \draw (20.75,6.90) -- (20.75,6.60) -- (20.10,6.60);
+  % J2 线圈接 Vcc，由 VT1 集电极下拉；VD2 续流
+  \draw (19.25,7.10) -- (19.25,7.70) -- (19.60,7.70);
+  \draw (19.60,7.70) rectangle (20.10,6.70);
+  \node at (19.85,7.20) {$J_2$};
+  \draw (20.10,7.70) -- (20.10,7.87) -- (19.45,8.05);
+  \draw (19.45,8.05) -- (19.45,10.20);
+  \draw (19.85,6.70) -- (19.25,6.70) -- (19.25,7.10);
+  \draw (20.10,7.70) -- (20.75,7.70) -- (20.75,7.40);
+  \draw (20.75,7.40) to[D] (20.75,7.00);
+  \node[right, font=\scriptsize] at (20.87,7.20) {$VD_2$};
+  \draw (20.75,7.00) -- (20.75,6.70) -- (20.10,6.70);
 \end{circuitikz}
