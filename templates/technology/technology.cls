@@ -44,6 +44,7 @@
 \fi
 
 % ------------------------------ 题型命令 ------------------------------
+\usepackage{circuitikz}
 \RequirePackage{technology}
 
 \endinput

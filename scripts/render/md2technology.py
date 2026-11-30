@@ -156,10 +156,10 @@ def convert(md: str, *, answer: bool) -> str:
         for idx, path in enumerate(pending_img):
             cap = caption if idx == len(pending_img) - 1 else ""
             out.append(r"\begin{center}")
-            out.append(r"\includegraphics[width=%.2f\textwidth]{%s}"
-                       % (0.28 if len(pending_img) > 1 else 0.34, path))
+            out.append(r"\includegraphics[width=%.2f\textwidth,height=6.5cm,keepaspectratio]{%s}"
+                       % (0.22 if len(pending_img) > 1 else 0.26, path))
             if cap:
-                out.append(r"\par\vspace{2pt}{\zihao{5} %s}" % tex_escape(cap))
+                out.append(r"\par\vspace{1pt}{\zihao{5} %s}" % tex_escape(cap))
             out.append(r"\end{center}")
         pending_img = []
 
@@ -238,7 +238,7 @@ def convert(md: str, *, answer: bool) -> str:
             path = m_img.group(1).replace("\\", "/")
             if image_option_idx >= 0 and not option_buf[image_option_idx]:
                 option_buf[image_option_idx] = (
-                    r"\includegraphics[width=0.15\textwidth]{%s}" % path)
+                    r"\includegraphics[width=0.11\textwidth,height=2.4cm,keepaspectratio]{%s}" % path)
                 image_option_idx = -1
             elif option_buf:
                 caption = ""
@@ -258,9 +258,9 @@ def convert(md: str, *, answer: bool) -> str:
                 out.extend(r"\task " + o for o in option_buf)
                 out.append(r"\end{tasks}")
                 out.append(r"\end{minipage}\hfill"
-                           r"\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}"
+                           r"\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}"
                            r"\centering")
-                out.append(r"\includegraphics[width=\linewidth]{%s}" % path)
+                out.append(r"\includegraphics[width=\linewidth,height=6cm,keepaspectratio]{%s}" % path)
                 if caption:
                     out.append(r"\par\vspace{1pt}{\zihao{5} %s}"
                                % tex_escape(caption))
@@ -283,9 +283,11 @@ def convert(md: str, *, answer: bool) -> str:
         if m_part:
             flush_options()
             flush_imgs()
+            part_name = m_part.group(2).strip()
+            footer = "技术（通用）试题" if "通用" in part_name else "技术（信息）试题"
+            out.append(r"\techfooter{%s}" % footer)
             out.append(r"\parthead{%s}{%s}{（%s 分）}"
-                       % (m_part.group(1), tex_escape(m_part.group(2).strip()),
-                          m_part.group(3)))
+                       % (m_part.group(1), tex_escape(part_name), m_part.group(3)))
             continue
 
         # 题型标题
@@ -345,8 +347,17 @@ def convert(md: str, *, answer: bool) -> str:
                 flush_options()
             else:
                 text = tex_escape(m_opt.group(2).strip())
+                if not text:
+                    j = i
+                    while j < len(lines) and not lines[j].strip():
+                        j += 1
+                    m_next = IMG_RE.search(lines[j]) if j < len(lines) else None
+                    if m_next:
+                        text = (r"\includegraphics[width=0.11\textwidth,height=2.4cm,keepaspectratio]{%s}"
+                                % m_next.group(1).replace("\\", "/"))
+                        i = j + 1
                 option_buf.append(text)
-                image_option_idx = len(option_buf) - 1 if not text else -1
+                image_option_idx = -1
             continue
 
         # 一列四选项写在一行（A. x B. y C. z D. w 单空格分隔）
@@ -394,6 +405,14 @@ def convert(md: str, *, answer: bool) -> str:
             flush_options()
             flush_imgs()
             out.append(r"\subq{%s}" % tex_escape(line))
+            continue
+
+        # 独立图注（第 N 题图）居中
+        if re.match(r"^第\s*\d+\s*[-—]?\s*\d*\s*题图\s*[a-zA-Z]?$", line):
+            flush_options()
+            flush_imgs()
+            out.append(r"\begin{center}{\zihao{5} %s}\end{center}"
+                       % tex_escape(line))
             continue
 
         # 普通段落
