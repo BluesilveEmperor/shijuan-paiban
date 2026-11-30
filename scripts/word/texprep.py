@@ -280,6 +280,7 @@ class Inliner:
         if span:
             kind = span.get("kind")
             if kind == "blank":
+                _, i = _read_optional(text, i)
                 arg, j = _read_group(text, i)
                 if j > i:
                     i = j
@@ -302,13 +303,32 @@ class Inliner:
 
         answer = self.answers().get(base)
         if answer:
+            style = answer.get("style")
+            kind = answer.get("kind")
             if answer.get("label_only"):
                 style = answer["style"]
                 label = answer.get("text", "")
                 return f'[{escape_md(label)}]{{custom-style="{style}"}}', i
-            if answer.get("style"):
+            if kind == "blankanswer":
+                no, i = _read_group(text, i)
+                val, i = _read_group(text, i)
+                content = escape_md(f"{no}. {val}")
+                if style:
+                    return f'[{content}]{{custom-style="{style}"}}', i
+                return content, i
+            if kind == "subans":
+                label, i = _read_group(text, i)
+                val, i = _read_group(text, i)
+                content = f"{escape_md(label)}{self.inline(val)}"
+                if style:
+                    return f'[{content}]{{custom-style="{style}"}}', i
+                return content, i
+            if kind == "rubricitem":
+                arg, i = _read_group(text, i)
+                self.rubric += 1
+                return escape_md(f"（{self.rubric}）{arg}"), i
+            if style:
                 arg, j = _read_group(text, i)
-                style = answer["style"]
                 label = answer.get("text") or ""
                 if j > i:
                     body = self.inline(arg)
@@ -319,14 +339,6 @@ class Inliner:
                 if label:
                     return f'[{escape_md(label)}]{{custom-style="{style}"}}', i
                 return "", i
-            if answer.get("kind") == "blankanswer":
-                no, i = _read_group(text, i)
-                val, i = _read_group(text, i)
-                return escape_md(f"{no}. {val}"), i
-            if answer.get("kind") == "rubricitem":
-                arg, i = _read_group(text, i)
-                self.rubric += 1
-                return escape_md(f"（{self.rubric}）{arg}"), i
 
         if base in ("\\textbf", "\\bfseries"):
             arg, i = _read_group(text, i)
@@ -515,13 +527,20 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
         # ---- 列表（渲染成显式编号段落，避免 Markdown 列表打断表格定位）----
         m_list = re.match(r"\\begin\{(\w+\*?)\}(?:\[([^\]]*)\])?", line)
         if m_list and m_list.group(1) in list_kinds:
-            kind = list_kinds[m_list.group(1)]
+            listed = list_kinds[m_list.group(1)]
+            if isinstance(listed, dict):
+                kind = listed.get("kind", "ol")
+                item_style = listed.get("style")
+            else:
+                kind = listed
+                item_style = None
             start = 1
             args = m_list.group(2) or ""
             start_match = re.search(r"start\s*=\s*(\d+)", args)
             if start_match:
                 start = int(start_match.group(1))
-            list_state.append({"kind": kind, "n": start - 1})
+            list_state.append({"kind": kind, "n": start - 1,
+                               "style": item_style})
             continue
         m_end = re.match(r"\\end\{(\w+\*?)\}", line)
         if m_end and m_end.group(1) in list_kinds:
@@ -535,6 +554,10 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
             kind = list_state[-1]["kind"] if list_state else "ol"
             if kind == "ul":
                 label = "· "
+            elif kind == "alpha":
+                list_state[-1]["n"] += 1
+                index = list_state[-1]["n"] - 1
+                label = f"{chr(ord('A') + index % 26)}. "
             else:
                 list_state[-1]["n"] += 1
                 number = list_state[-1]["n"]
@@ -544,17 +567,19 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                     label = f"（{number}）"
                 else:
                     label = f"（{_roman(number)}）"
-            style = conv.get("list_item_style", "题目")
+            style = (list_state[-1].get("style") if list_state else None) \
+                or conv.get("list_item_style", "题目")
             emit_div(style, _protect_block_start(
                 label + inliner.inline(content)))
             continue
 
         # ---- 环境：choices / cloze / tasks ----
-        env_match = re.match(r"\\begin\{(\w+)\}(?:\((\d+)\))?", line)
+        env_match = re.match(r"\\begin\{(\w+)\}(?:\((\d+)\)|\[(\d+)\])?", line)
         if env_match and env_match.group(1) in grid_envs:
             env_name = env_match.group(1)
             cfg = grid_envs[env_name]
-            cols = int(env_match.group(2) or cfg.get("default_cols", 1))
+            cols = int(env_match.group(2) or env_match.group(3)
+                       or cfg.get("default_cols", 1))
             items: list[str] = []
             while i < len(lines) and not lines[i].strip().startswith(
                     f"\\end{{{env_name}}}"):
@@ -595,6 +620,29 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                                cz.get("cell_style", "选项"),
                                "indent_cm": cz.get("indent_cm", 0)})
                 emit_token(token)
+            continue
+
+        # ---- 环境 → 段落样式（阅读材料 / 诗歌 / 译文等）----
+        env_styles = conv.get("env_styles") or {}
+        m_styled = re.match(r"\\begin\{(\w+)\}", line)
+        if m_styled and m_styled.group(1) in env_styles:
+            env_name = m_styled.group(1)
+            body_parts: list[str] = []
+            while i < len(lines) and not lines[i].strip().startswith(
+                    f"\\end{{{env_name}}}"):
+                inner = lines[i].strip()
+                i += 1
+                if not inner:
+                    continue
+                for piece in inner.split("\\\\"):
+                    piece = _strip_par(piece)
+                    if piece:
+                        body_parts.append(_protect_block_start(
+                            inliner.inline(piece)))
+            if i < len(lines):
+                i += 1
+            if body_parts:
+                emit_div(env_styles[env_name], "\n\n".join(body_parts))
             continue
 
         # ---- 未处理的环境标记 ----
@@ -650,8 +698,35 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
 
         # ---- 题目 ----
         if question and cmd == question.get("cmd"):
-            arg, _ = _read_group(line, len(cmd))
-            emit_div(question["style"], inliner.inline(arg))
+            if question.get("numbered"):
+                no, pos = _read_group(line, len(cmd))
+                body, _ = _read_group(line, pos)
+                emit_div(question["style"],
+                         f"{escape_md(no)}. {inliner.inline(body)}")
+            else:
+                arg, _ = _read_group(line, len(cmd))
+                emit_div(question["style"], inliner.inline(arg))
+            continue
+
+        # ---- 块级答案命令（\ans{题号}{内容} / \scorenote{…} 等）----
+        block_answers = conv.get("block_answers") or {}
+        if block_answers and cmd in block_answers:
+            cfg = block_answers[cmd]
+            pos = len(cmd)
+            kind = cfg.get("kind")
+            if kind == "blankanswer":
+                no, pos = _read_group(line, pos)
+                body, pos = _read_group(line, pos)
+                text = f"{escape_md(no)}. {inliner.inline(body)}"
+            elif kind == "subans":
+                label, pos = _read_group(line, pos)
+                body, pos = _read_group(line, pos)
+                text = f"{escape_md(label)}{inliner.inline(body)}"
+            else:
+                body, pos = _read_group(line, pos)
+                text = inliner.inline(body)
+            if text.strip():
+                emit_div(cfg["style"], text)
             continue
 
         # ---- 写作 ----
