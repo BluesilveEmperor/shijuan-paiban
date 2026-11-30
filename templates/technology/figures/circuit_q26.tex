@@ -1,0 +1,66 @@
+% 第 26 题：NE555 组成电路（按原图逐线复刻）
+% Ui —— R1/C1 结点 → 2 脚；7、6 脚相连并经 R2 上拉；3 脚经 R3 上拉输出 Uo
+\begin{circuitikz}[font=\small, scale=1.0]
+  % ── Vcc 导轨 ──
+  \draw (1.0,8.4) -- (12.2,8.4);
+  \node[right] at (12.2,8.4) {$V_{CC}$};
+
+  % ── IC ──
+  \draw (5.2,4.2) rectangle (9.0,7.0);
+  \node at (7.1,5.9) {IC};
+  \node at (7.1,5.2) {NE555};
+  % 引脚号（引线外侧上方）
+  \node[font=\scriptsize] at (4.95,6.72) {7};
+  \node[font=\scriptsize] at (4.95,5.92) {6};
+  \node[font=\scriptsize] at (4.95,5.02) {2};
+  \node[font=\scriptsize, anchor=east] at (9.30,5.70) {3};
+  \node[font=\scriptsize, anchor=east] at (5.86,7.16) {4};
+  \node[font=\scriptsize, anchor=west] at (8.34,7.16) {8};
+  \node[font=\scriptsize, anchor=east] at (5.86,4.04) {1};
+  \node[font=\scriptsize, anchor=west] at (8.34,4.04) {5};
+
+  % ── 引脚引线 ──
+  \draw (4.6,6.6) -- (5.2,6.6);
+  \draw (4.6,5.8) -- (5.2,5.8);
+  \draw (4.6,4.9) -- (5.2,4.9);
+  \draw (9.0,5.6) -- (9.4,5.6);
+
+  % ── 4、8 接 Vcc ──
+  \draw (6.0,7.0) -- (6.0,7.7) -- (8.2,7.7) -- (8.2,7.0);
+  \draw (7.1,7.7) -- (7.1,8.4);
+
+  % ── 1 脚接地 ──
+  \draw (6.0,4.2) -- (6.0,3.4) node[ground] {};
+
+  % ── R1：Vcc → 结点 N（Ui / 2 脚 / C1）──
+  \draw (1.2,8.4) to[R] (1.2,5.0);
+  \node[left] at (0.70,7.10) {$R_1$};
+
+  % Ui 输入端
+  \draw (0.3,5.0) -- (1.2,5.0);
+  \fill (0.75,5.0) circle (1.6pt) node[above, font=\scriptsize] {Ui};
+
+  % N → 2 脚
+  \draw (1.2,5.0) -- (4.6,5.0) -- (4.6,4.9);
+
+  % C1：结点 N → 地
+  \draw (1.2,5.0) to[C] (1.2,3.3) node[ground] {};
+  \node[left] at (0.70,4.15) {$C_1$};
+
+  % ── 7 脚与 6 脚相连，并经 R2 上拉 ──
+  \draw (4.6,6.6) -- (4.3,6.6) -- (4.3,5.8) -- (4.6,5.8);
+  \draw (2.4,8.4) to[R] (2.4,6.6);
+  \node[left] at (1.85,7.90) {$R_2$};
+  \draw (2.4,6.6) -- (4.3,6.6);
+
+  % ── 3 脚输出：R3 上拉 → Uo ──
+  \draw (9.4,5.6) -- (10.6,5.6);
+  \draw (10.6,8.4) to[R] (10.6,5.6);
+  \node[right] at (11.20,7.10) {$R_3$};
+  \draw (10.6,5.6) -- (12.2,5.6);
+  \node[right] at (12.2,5.6) {Uo};
+
+  % ── 5 脚旁路电容 C2 ──
+  \draw (8.2,4.2) -- (8.2,3.5) to[C] (8.2,2.7) node[ground] {};
+  \node[right] at (8.95,3.15) {$C_2$};
+\end{circuitikz}
