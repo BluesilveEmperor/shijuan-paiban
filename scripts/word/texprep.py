@@ -255,6 +255,10 @@ class Inliner:
         base = name.rstrip("*")
 
         if len(name) == 2:
+            literal = {"\\$": "$", "\\%": "%", "\\&": "&", "\\#": "#",
+                       "\\_": "_", "\\{": "{", "\\}": "}"}.get(name)
+            if literal is not None:
+                return escape_md(literal), i
             symbol = self.conv.get("symbols", {}).get(name)
             if symbol is not None:
                 return symbol, i
