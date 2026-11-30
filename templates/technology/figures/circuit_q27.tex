@@ -1,0 +1,79 @@
+% 第 27 题：温度控制 + 延时 电路（v2：器件缩小、分支拉开）
+\ctikzset{bipoles/length=0.9cm}
+\begin{circuitikz}[font=\small, scale=1.0]
+  % ── Vcc ──
+  \draw (1.2,9.6) -- (15.0,9.6);
+  \node[right] at (15.0,9.6) {$V_{CC}$};
+
+  % ── Rt / R1 ──
+  \draw (1.2,9.6) to[vR] (1.2,7.8);
+  \node[left] at (0.55,8.70) {$R_t$};
+  \fill (1.2,7.8) circle (1.5pt);
+  \node[above left, font=\scriptsize] at (1.20,7.80) {A};
+  \draw (1.2,7.8) -- (1.2,7.0);
+  \draw (1.2,7.0) to[R] (1.2,5.6) node[ground] {};
+  \node[left] at (0.55,6.30) {$R_1$};
+
+  % ── A → 非门 → J-1 → R3 → VT2 基极 ──
+  \draw (1.2,7.8) -- (2.00,7.8);
+  \draw (2.00,7.55) rectangle (3.00,8.05);
+  \node at (2.50,7.8) {1};
+  \draw (3.00,7.8) -- (3.12,7.8);
+  \draw (3.12,7.8) circle (0.09);
+  \draw (3.22,7.8) -- (3.75,7.8);
+  \draw (3.75,7.8) -- (4.30,8.08);
+  \draw (4.40,7.8) -- (4.80,7.8);
+  \node[above, font=\scriptsize] at (4.05,8.24) {J-1};
+  \draw (4.80,7.8) to[R] (5.70,7.8);
+  \node[above] at (5.25,7.96) {$R_3$};
+  \draw (5.70,7.8) -- (5.90,7.8) -- (5.90,6.90) -- (6.55,6.90);
+
+  % ── A → R2 → VT1 基极 ──
+  \draw (1.2,7.0) to[R] (2.80,7.0);
+  \node[above] at (2.00,7.16) {$R_2$};
+  \draw (2.80,7.0) -- (3.60,7.0) -- (3.60,5.60) -- (3.95,5.60);
+
+  % ── VT1 ──
+  \draw (4.30,5.60) node[npn, anchor=B] (vt1) {};
+  \node[left, font=\scriptsize] at (3.60,5.25) {$VT_1$};
+  \draw (vt1.E) -- (4.30,4.95) node[ground] {};
+  \draw (vt1.C) -- (4.30,6.10) -- (4.60,6.10);
+
+  % ── R4：VT1 集电极 → VT2 发射极 ──
+  \draw (4.60,6.10) -- (4.80,6.10);
+  \draw (4.80,6.10) to[R] (5.70,6.10);
+  \node[below] at (5.25,5.94) {$R_4$};
+  \draw (5.70,6.10) -- (6.60,6.10) -- (6.60,6.20);
+
+  % ── VT2 ──
+  \draw (7.00,6.90) node[npn, anchor=B] (vt2) {};
+  \node[left, font=\scriptsize] at (6.30,6.55) {$VT_2$};
+  \draw (vt2.E) -- (7.00,6.20) -- (6.60,6.20);
+  \draw (vt2.C) -- (7.00,7.60) -- (7.00,8.40) -- (9.05,8.40);
+
+  % ── VT3（PNP）──
+  \draw (9.55,8.40) node[pnp, anchor=B] (vt3) {};
+  \node[right, font=\scriptsize] at (10.05,8.72) {$VT_3$};
+  \draw (vt3.E) -- (9.55,9.05) -- (9.55,9.60);
+  \draw (vt3.C) -- (9.55,7.85);
+
+  % ── 继电器 J + VD1 ──
+  \draw (9.25,7.85) rectangle (9.85,6.85);
+  \node at (9.55,7.35) {$J$};
+  \draw (9.55,6.85) -- (9.55,6.10) node[ground] {};
+  \draw (9.85,7.85) -- (10.65,7.85) -- (10.65,7.55);
+  \draw (10.65,7.55) to[D] (10.65,7.05);
+  \node[right, font=\scriptsize] at (10.78,7.30) {$VD_1$};
+  \draw (10.65,7.05) -- (10.65,6.85) -- (9.85,6.85);
+
+  % ── 220V 侧 ──
+  \draw (13.00,8.90) -- (13.00,8.35);
+  \draw (13.00,8.35) -- (13.45,8.63);
+  \draw (13.55,8.35) -- (14.10,8.35);
+  \node[above, font=\scriptsize] at (13.28,8.82) {J-2};
+  \draw (14.10,8.35) -- (14.10,7.60);
+  \draw (13.55,7.60) rectangle (14.65,6.70);
+  \node[font=\scriptsize] at (14.10,7.15) {电热丝};
+  \draw (13.00,8.90) -- (13.00,7.15) -- (13.55,7.15);
+  \node[right, font=\scriptsize] at (14.72,7.95) {$\sim220\,\mathrm{V}$};
+\end{circuitikz}
