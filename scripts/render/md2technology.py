@@ -72,9 +72,22 @@ def tex_escape(text: str) -> str:
     return "".join(out)
 
 
+CIRCLED_RE = re.compile(r"[\u2460-\u2473]")          # ①…⑳
+BLANK_BACKSLASH_RE = re.compile(r"(?:\\[ \t]*){2,}")   # OCR: \ \ \ \
+BLANK_UNDERSCORE_RE = re.compile(r"(?:\\?_|_){2,}")   # OCR: ____ 或 \_\_\_\_
+
+
 def _escape_plain(text: str) -> str:
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)
-    return "".join(SPECIALS.get(ch, ch) for ch in text)
+    # 填空：OCR 的 \ \ \ \ 或 ____ 统一成下划线空
+    text = BLANK_BACKSLASH_RE.sub("\x01", text)
+    text = BLANK_UNDERSCORE_RE.sub("\x01", text)
+    # 圈号统一用 tikz 绘制（宋体等字体缺字形会显示成方框）
+    text = CIRCLED_RE.sub(lambda m: "\x02%d\x03" % (ord(m.group()) - 0x245F), text)
+    escaped = "".join(SPECIALS.get(ch, ch) for ch in text)
+    escaped = escaped.replace("\x01", r"\blank[2.4em]")
+    escaped = re.sub("\x02(\\d+)\x03", r"\\mycircled{\1}", escaped)
+    return escaped
 
 
 def find_option_markers(text: str) -> list[re.Match]:
@@ -195,13 +208,27 @@ def convert(md: str, *, answer: bool) -> str:
             data = parse_table(body)
             if data:
                 cols = max(len(r) for r in data)
+                rows = [r + [""] * (cols - len(r)) for r in data]
+                # 去掉整列为空的列（OCR 常多出空尾列 → 双竖线）
+                keep = [c for c in range(cols) if any(row[c].strip() for row in rows)]
+                rows = [[row[c] for c in keep] for row in rows]
+                cols = len(keep) or 1
+                longest = max((len(c) for row in rows for c in row), default=0)
                 out.append(r"\begin{center}")
-                out.append(r"\begin{tabular}{|%s|}" % ("c|" * cols))
+                if longest > 12:
+                    # 长单元格：定宽列可折行，避免 overfull
+                    total_cm = 16.2
+                    spec = "|" + "|".join(
+                        r">{\raggedright\arraybackslash}p{%.2fcm}"
+                        % (total_cm / cols) for _ in range(cols)) + "|"
+                    out.append(r"{\zihao{5}\begin{tabular}{%s}" % spec)
+                else:
+                    out.append(r"{\zihao{5}\begin{tabular}{|%s|}" % ("c|" * cols))
                 out.append(r"\hline")
-                for r in data:
-                    r = r + [""] * (cols - len(r))
-                    out.append(" & ".join(tex_escape(c) for c in r) + r" \\ \hline")
-                out.append(r"\end{tabular}")
+                for row in rows:
+                    out.append(" & ".join(tex_escape(c) for c in row)
+                               + r" \\ \hline")
+                out.append(r"\end{tabular}}")
                 out.append(r"\end{center}")
             continue
 

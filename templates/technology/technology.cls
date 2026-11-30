@@ -26,7 +26,7 @@
 
 % ------------------------------ 页面 ------------------------------
 \RequirePackage{geometry}
-\geometry{a4paper, margin=2.5cm, footskip=1cm}
+\geometry{a4paper, margin=2cm, footskip=0.9cm}
 \linespread{1.25}\selectfont
 \setlength{\emergencystretch}{2em}
 
