@@ -1,0 +1,131 @@
+%%
+%% technology.sty —— 高中技术（信息技术 / 通用技术）试卷与解析版模板
+%%
+%% 依据：
+%%   1. 2611 / 2606 浙江技术卷扫描件版式（技术卷 = 第一部分信息技术 + 第二部分通用技术）
+%%   2. LaTeX模板/试题卷/信息/main.tex（已有草稿）
+%%
+%% 编译：xelatex technology_paper.tex   /   xelatex technology_answer.tex
+%% 用法：\documentclass{technology}  /  \documentclass[answers]{technology}
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{technology}[2026/11/30 v1.0 高中技术卷命令集]
+
+\RequirePackage{ctex}
+\RequirePackage{enumitem}
+\RequirePackage{tasks}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{fancyvrb}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{geometry}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{xcolor}
+
+%% ---------------- 字体（缺字体时自动回退，避免非 Windows 编译失败） ----------------
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[AutoFakeBold=2.5]}{}
+\IfFontExistsTF{SimHei}{%
+  \newCJKfontfamily\ywhei{SimHei}[AutoFakeBold=2.5]}{%
+  \providecommand{\ywhei}{\sffamily}}
+\IfFontExistsTF{KaiTi}{%
+  \newCJKfontfamily\ywkai{KaiTi}[AutoFakeBold=2.5]}{%
+  \providecommand{\ywkai}{\kaishu}}
+
+%% ---------------- 页脚覆写 ----------------
+\providecommand{\techfooter}[1]{}   % 由 .cls 定义；此处仅兜底，避免未加 cls 时报错
+%% \techfooter{技术（信息）试题} → “技术（信息）试题 第 N 页（共 M 页）”
+\renewcommand{\techfooter}[1]{%
+  \fancyfoot[C]{#1第\thepage 页（共\pageref{LastPage}页）}}
+
+%% ---------------- 选择题选项（tasks） ----------------
+\settasks{
+  label=\Alph*.,
+  label-width=1.1em,
+  item-indent=1.5em,
+  label-offset=0.2em,
+  column-sep=2em,
+  before-skip=0pt,
+  after-skip=0pt
+}
+
+%% ---------------- 卷首 ----------------
+%% \examtitle{金华十校 2025-2026 学年第二学期期末质量检测}{技术试题}
+\NewDocumentCommand{\examtitle}{m+m}{%
+  \begin{center}
+    {\ywhei\bfseries\zihao{3} #1}\par
+    \vspace{0.3em}
+    {\ywhei\bfseries\zihao{2} #2}\par
+  \end{center}}
+%% \answertitle{…期末调研考试}{技术试题解析版}
+\NewDocumentCommand{\answertitle}{m+m}{%
+  \begin{center}
+    {\ywhei\bfseries\zihao{3} #1}\par
+    \vspace{0.3em}
+    {\ywhei\bfseries\zihao{2} #2}\par
+  \end{center}}
+
+%% \notetext{本卷满分 100 分，考试时间 90 分钟。}
+\NewDocumentCommand{\notetext}{m}{\par\noindent{\ywkai #1}\par\vspace{0.2em}}
+
+%% ---------------- 部分 / 题型标题 ----------------
+%% \parthead{第一部分}{信息技术}{共 50 分}
+\NewDocumentCommand{\parthead}{m+m+m}{%
+  \par\vspace{0.6em}\noindent
+  {\ywhei\bfseries\zihao{4} #1\quad #2}\hfill{\zihao{5}（#3）}\par
+  \vspace{0.15em}}
+%% \sectionhead{一、选择题（本大题共12小题，每小题2分，共24分…）}
+\NewDocumentCommand{\sectionhead}{m}{%
+  \par\vspace{0.25em}\noindent{\ywhei\bfseries #1}\par\vspace{0.1em}}
+
+%% ---------------- 材料 / 题目 ----------------
+%% \material{阅读下列材料，回答第 1 至 2 题：}
+\NewDocumentCommand{\material}{m}{\par\vspace{0.2em}\noindent #1\par}
+%% \materialtext{……材料正文（首行缩进两字）……}
+\NewDocumentEnvironment{materialtext}{+b}{%
+  \par\setlength{\parindent}{2em}#1\par}{}
+%% \question{1}{下列关于无人机采集的数据说法，正确的是（\quad）}
+\NewDocumentCommand{\question}{m+m}{%
+  \par\vspace{0.15em}\noindent #1.~#2\par}
+%% \subq{（1）该系统的网络应用软件实现架构属于\blank。}
+\NewDocumentCommand{\subq}{m}{\par\vspace{0.1em}\noindent #1\par}
+
+%% ---------------- 代码块 ----------------
+%% \begin{code} … \end{code}
+\DefineVerbatimEnvironment{code}{Verbatim}{%
+  frame=none, numbers=none, numbersep=2pt, baselinestretch=1.0,
+  xleftmargin=2em}
+
+%% ---------------- 图 ----------------
+%% \fig[0.45\textwidth]{figures/q7.png}{第7题图}
+\NewDocumentCommand{\fig}{O{0.8\textwidth}m+m}{%
+  \begin{center}
+    \includegraphics[width=#1]{#2}\par
+    \vspace{2pt}{\zihao{5} #3}
+  \end{center}}
+
+%% ---------------- 填空 / 符号 ----------------
+%% 下划线填空（默写、补全程序等）：\blank 或 \blank[4em]
+\NewDocumentCommand{\blank}{O{3em}}{\underline{\hspace{#1}}}
+%% ▲ 填空标记（技术卷非选择题常用）
+\NewDocumentCommand{\tri}{}{\ensuremath{\blacktriangle}}
+%% 带圈数字：\mycircled{1}（原草稿定义，改用 tikz 绘制避免缺字形）
+\NewDocumentCommand{\mycircled}{m}{%
+  \tikz[baseline=(char.base),outer sep=0pt]{%
+    \node[draw,circle,inner sep=0.5pt,minimum size=1.4em,
+          line width=0.4pt,font=\zihao{-5}] (char) {#1};%
+  }}
+
+%% ---------------- 解析版 ----------------
+%% \ans{1}{C}
+\NewDocumentCommand{\ans}{m+m}{%
+  \par\vspace{0.2em}\noindent{\ywhei\bfseries #1．#2}\par}
+%% \analysis{选项 A……}
+\NewDocumentCommand{\analysis}{m}{\par\noindent #1\par}
+%% \scorenote{每点 2 分}
+\NewDocumentCommand{\scorenote}{m}{%
+  \par\noindent{\zihao{5}\color{black!55} #1}\par}

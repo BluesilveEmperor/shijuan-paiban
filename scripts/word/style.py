@@ -39,6 +39,8 @@ def _fonts_for(profile, font_key: str) -> tuple[str, str]:
         return latin, fonts.sans
     if font_key == "kai":
         return latin, fonts.kai
+    if font_key == "mono":
+        return fonts.mono, fonts.cjk
     return latin, fonts.cjk
 
 

@@ -1,124 +1,80 @@
 {
   "layout": {
-    "math": "math/",
+    "technology": "technology/",
     "common": "common/"
   },
   "templates": {
-    "gaokao-template": {
-      "subject": "math",
-      "file": "math/gaokao-template.tex",
-      "version": "2.1",
-      "exam_type": "gaokao_math",
-      "description": "高考数学新高考I卷试卷模板",
+    "technology_paper": {
+      "subject": "technology",
+      "file": "technology/technology_paper.tex",
+      "package": "technology/technology.sty",
+      "version": "1.0",
+      "exam_type": "technology_paper",
+      "description": "高中技术试题卷（第一部分信息技术 + 第二部分通用技术，共100分）",
       "environments": {
-        "choice_single": "enumerate + tasks(4)",
-        "choice_multi": "enumerate[start=9] + tasks(2)",
-        "fill_blank": "enumerate[start=12] + \\blank",
-        "long_answer": "examenum[start=N, itemsep=2.5cm]"
+        "choice_single": "tasks(1) 或 tasks(4)",
+        "material": "material + materialtext",
+        "code": "code（Verbatim）",
+        "figure": "\\fig[宽]{图}{题图说明}",
+        "blank": "\\blank / \\tri",
+        "non_choice": "\\question{题号}{题干} + \\subq{（1）…}"
       },
       "commands": [
+        "\\examtitle",
+        "\\techfooter",
+        "\\parthead",
+        "\\sectionhead",
+        "\\material",
+        "\\question",
+        "\\subq",
+        "\\fig",
         "\\blank",
-        "\\mycircled",
-        "\\Parallel",
-        "\\mi",
-        "\\me"
+        "\\tri",
+        "\\mycircled"
       ],
       "required_packages": [
-        "tasks",
+        "ctex",
         "enumitem",
+        "tasks",
+        "graphicx",
         "tikz",
+        "fancyvrb",
         "fancyhdr",
-        "lastpage"
+        "lastpage",
+        "geometry",
+        "amsmath",
+        "amssymb"
       ],
-      "max_pages": 4,
+      "max_pages": 8,
       "supports_teacher_version": false,
       "page_format": {
         "margin": "2.5cm",
-        "font_size": "12pt",
-        "line_spread": "optional 1.5"
+        "font_size": "11pt",
+        "line_spread": "1.3"
       }
     },
-    "gaokao-answer-template": {
-      "subject": "math",
-      "file": "math/gaokao-answer-template.tex",
-      "version": "1.2",
-      "exam_type": "gaokao_math_answer",
-      "description": "高考数学参考答案模板",
-      "environments": {
-        "choice": "enumerate + \\eqimg",
-        "fill_blank": "enumerate[resume]",
-        "long_answer": "enumerate[resume]"
-      },
+    "technology_answer": {
+      "subject": "technology",
+      "file": "technology/technology_answer.tex",
+      "package": "technology/technology.sty",
+      "version": "1.0",
+      "exam_type": "technology_answer",
+      "description": "高中技术试题解析版（答案 + 解析 + 评分说明）",
       "commands": [
-        "\\daan",
-        "\\jieti",
-        "\\xijie",
-        "\\xiaoI",
-        "\\xiaoII",
-        "\\xiaoIII",
-        "\\eqimg",
-        "\\mi",
-        "\\me"
-      ],
-      "required_packages": [
-        "enumitem",
-        "graphicx",
-        "xcolor",
-        "fancyhdr",
-        "lastpage"
+        "\\answertitle",
+        "\\ans",
+        "\\analysis",
+        "\\scorenote",
+        "\\parthead",
+        "\\sectionhead"
       ],
       "max_pages": null,
       "supports_teacher_version": false,
       "page_format": {
-        "margin": "2cm top/bottom, 2.5cm left/right",
-        "font_size": "12pt",
-        "line_spread": "1.5 (setspace)"
+        "margin": "2.5cm",
+        "font_size": "11pt",
+        "line_spread": "1.3"
       }
-    },
-    "zhuanti": {
-      "subject": "math",
-      "dir": "math",
-      "files": {
-        "paper": "zhuanti_student.tex",
-        "content": "zhuanti_content.tex"
-      },
-      "exam_type": "zhuanti",
-      "description": "专题卷模板（单版本；旧 student/teacher/onepage 多版本已废止，模板待重做）",
-      "variable_prefix": "zhuanti",
-      "supports_tiered": true,
-      "max_tiers": 4
-    },
-    "zhoukan": {
-      "subject": "math",
-      "dir": "math",
-      "files": {
-        "paper": "zhoukan_student.tex",
-        "content": "zhoukan_content.tex"
-      },
-      "exam_type": "zhoukan",
-      "description": "周练卷模板（单版本；旧 student/teacher/onepage 多版本已废止，模板待重做）",
-      "variable_prefix": "zhoukan",
-      "modes": [
-        "limited",
-        "homework"
-      ]
-    },
-    "cuoti": {
-      "subject": "math",
-      "dir": "math",
-      "files": {
-        "paper": "cuoti_student.tex",
-        "content": "cuoti_content.tex"
-      },
-      "exam_type": "cuoti",
-      "description": "错题卷模板（单版本；旧 student/teacher 多版本已废止，模板待重做）",
-      "variable_prefix": "cuoti",
-      "features": [
-        "difficulty_stars",
-        "error_analysis",
-        "correct_solution",
-        "variant_practice"
-      ]
     },
     "answer-sheet": {
       "subject": "common",
@@ -128,73 +84,12 @@
         "skeleton": "answer_sheet.tex"
       },
       "exam_type": "answer_sheet",
-      "description": "答题卡（A4/A3 通用，由卷型数据自动分页分栏；数学/语文共用）",
+      "description": "答题卡（A4/A3 通用，由卷型数据自动分页分栏；技术答题卡待接入）",
       "generator": "scripts/render/gen_answer_sheet.py",
       "layouts": [
         "a4",
         "a3"
-      ],
-      "setup_keys": [
-        "layout",
-        "pages",
-        "block",
-        "choices",
-        "percol",
-        "blanks",
-        "rules",
-        "title",
-        "subject",
-        "color",
-        "bw"
-      ],
-      "rules_format": "题号/分值, 逗号分隔, 如 {15/13,16/15,17/15,18/17,19/17}",
-      "compile": "xelatex ×2（remember picture 定位）",
-      "presets": {
-        "新高考19题": {
-          "choices": 11,
-          "percol": 4,
-          "blanks": 3,
-          "rules": "15/13,16/15,17/15,18/17,19/17",
-          "pages": 4,
-          "block": 2
-        },
-        "模拟考22题": {
-          "choices": 8,
-          "percol": 4,
-          "blanks": 4,
-          "rules": "17/10,18/12,19/12,20/12,21/12,22/12",
-          "pages": 5,
-          "block": 2
-        },
-        "全国卷23题": {
-          "choices": 12,
-          "percol": 4,
-          "blanks": 4,
-          "rules": "17/10,18/12,19/12,20/12,21/12,22/10,23/10",
-          "pages": 5,
-          "block": 2
-        }
-      },
-      "features": [
-        "auto_pagination",
-        "score_proportional_space",
-        "id_grid",
-        "notice_box",
-        "bw_mode",
-        "a3_fold_layout",
-        "auto_figures",
-        "auto_tables",
-        "diagbox_support"
-      ],
-      "aux_commands": {
-        "\\gkFig{题号}{内容}": "作答区右上角小图，容器宽 6cm（单个 tikz / includegraphics）",
-        "\\gkBlock{题号}{内容}": "作答区顶部通栏，容器宽 15cm（并排多图 / 三线表）"
-      },
-      "auto_aux": {
-        "source": "解答题正文里的 tikzpicture / includegraphics / tabular",
-        "rule": "center 整块含图优先整块取；同题多块合并；超答题框 85% 自动降为每题一面",
-        "deps": "从原卷导言区搬 diagbox/booktabs/multirow/makecell 等图表宏包 + tikz 库 + graphicspath"
-      }
+      ]
     }
   }
 }

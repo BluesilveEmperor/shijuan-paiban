@@ -36,6 +36,7 @@ class FontSpec:
     cjk: str = "宋体"
     sans: str = "黑体"
     kai: str = "楷体"
+    mono: str = "Consolas"
     size_pt: float = 10.5
     line_pt: float | None = 15.6
     line_multiple: float | None = None

@@ -626,11 +626,32 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                 emit_token(token)
             continue
 
-        # ---- 环境 → 段落样式（阅读材料 / 诗歌 / 译文等）----
+        # ---- 环境 → 段落样式（阅读材料 / 诗歌 / 译文 / 代码块等）----
         env_styles = conv.get("env_styles") or {}
         m_styled = re.match(r"\\begin\{(\w+)\}", line)
         if m_styled and m_styled.group(1) in env_styles:
             env_name = m_styled.group(1)
+            cfg = env_styles[env_name]
+            if isinstance(cfg, dict):
+                env_style = cfg.get("style")
+                is_code = bool(cfg.get("code"))
+            else:
+                env_style = cfg
+                is_code = False
+            if is_code:
+                code_lines: list[str] = []
+                while i < len(lines) and not lines[i].strip().startswith(
+                        f"\\end{{{env_name}}}"):
+                    code_lines.append(lines[i].rstrip("\r\n").expandtabs(4))
+                    i += 1
+                if i < len(lines):
+                    i += 1
+                if code_lines and env_style:
+                    token = next_token("CODE")
+                    blocks.append({"id": token, "type": "code",
+                                   "lines": code_lines, "style": env_style})
+                    emit_token(token)
+                continue
             body_parts: list[str] = []
             while i < len(lines) and not lines[i].strip().startswith(
                     f"\\end{{{env_name}}}"):
@@ -645,8 +666,8 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                             inliner.inline(piece)))
             if i < len(lines):
                 i += 1
-            if body_parts:
-                emit_div(env_styles[env_name], "\n\n".join(body_parts))
+            if body_parts and env_style:
+                emit_div(env_style, "\n\n".join(body_parts))
             continue
 
         # ---- 未处理的环境标记 ----

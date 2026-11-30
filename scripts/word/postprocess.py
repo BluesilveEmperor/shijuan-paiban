@@ -131,6 +131,27 @@ def _replace_cloze(doc, paragraph, block: dict, profile, omml_map: dict) -> int:
     return 1
 
 
+def _replace_code(doc, paragraph, block: dict, profile) -> int:
+    """代码块：逐行写成指定样式的段落，保留缩进与原始引号。"""
+    lines = block.get("lines") or []
+    style = block.get("style")
+    if not lines:
+        return 0
+    size_pt = None
+    sdef = profile.styles.get(style) if style else None
+    if sdef is not None and sdef.size_pt:
+        size_pt = sdef.size_pt
+    anchor = paragraph._p
+    for line in lines:
+        new_p = doc.add_paragraph(style=style)
+        if line:
+            docxutil.add_run(new_p, line, latin=profile.fonts.mono,
+                             cjk=profile.fonts.cjk, size_pt=size_pt)
+        anchor.addnext(new_p._p)
+        anchor = new_p._p
+    return 1
+
+
 def _replace_table(doc, paragraph, block: dict, profile, omml_map: dict) -> int:
     rows = block.get("rows") or []
     if not rows:
@@ -212,6 +233,9 @@ def apply(docx_path: Path, blocks: list[dict], profile,
                 doc, paragraph, block, profile, omml_map)
         elif block["type"] == "rule":
             replaced["rule"] = replaced.get("rule", 0) + _replace_rule(
+                doc, paragraph, block, profile)
+        elif block["type"] == "code":
+            replaced["code"] = replaced.get("code", 0) + _replace_code(
                 doc, paragraph, block, profile)
         parent = paragraph._p.getparent()
         parent.remove(paragraph._p)

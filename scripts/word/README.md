@@ -15,11 +15,11 @@ pip install -r scripts/word/requirements.txt   # python-docx + PyMuPDF
 ## 生成模板
 
 ```bash
-# 生成 templates/word/math/*.docx + .dotx + reference.docx（答题卡在 common/）
-python scripts/word/build_templates.py --subject math
+# 生成 templates/word/technology/*.docx + .dotx + reference.docx
+python scripts/word/build_templates.py --subject technology
 
 # 只生成一套 / 已存在则跳过
-python scripts/word/build_templates.py --only gaokao_paper
+python scripts/word/build_templates.py --only technology_paper
 python scripts/word/build_templates.py --no-force
 ```
 
@@ -44,7 +44,7 @@ python scripts/word/verify_docx.py --all
 ## 转 Word
 
 ```bash
-python scripts/word/tex2docx.py templates/math/gaokao-template.tex -o out/
+python scripts/word/tex2docx.py templates/technology/technology_paper.tex -o out/
 python scripts/word/tex2docx.py 答案.tex -o out/ --mode answers
 python scripts/word/tex2docx.py 试卷.tex -o out/ --dpi 400 --keep-md
 ```
