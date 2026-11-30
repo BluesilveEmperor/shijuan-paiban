@@ -1,4 +1,5 @@
 % 第 25 题：NE555 多谐振荡电路（circuitikz 重绘，v3：符号与标签彻底分离）
+\ctikzset{bipoles/length=0.9cm}
 \begin{circuitikz}[font=\small, scale=1.0]
   % ── 电源导轨 ──
   \draw (1.2,9.0) -- (15.2,9.0);
@@ -33,14 +34,14 @@
 
   % ── R1（竖直，VCC → 引脚 7 节点）──
   \draw (1.2,9.0) to[R] (1.2,7.0);
-  \node[left] at (1.10,8.10) {$R_1$};
-  \node[left] at (1.10,7.60) {$2\,\mathrm{k}\Omega$};
+  \node[left] at (0.86,8.10) {$R_1$};
+  \node[left] at (0.86,7.60) {$2\,\mathrm{k}\Omega$};
   \draw (1.2,7.0) -- (5.0,7.0);
 
   % ── R2（竖直，7 节点 → 节点 B，留出间距不与 R1 相碰）──
   \draw (1.2,7.0) to[R] (1.2,5.2);
-  \node[left] at (1.10,6.35) {$R_2$};
-  \node[left] at (1.10,5.80) {$200\,\mathrm{k}\Omega$};
+  \node[left] at (0.86,6.35) {$R_2$};
+  \node[left] at (0.86,5.80) {$200\,\mathrm{k}\Omega$};
 
   % 节点 B 分支：引脚 2 与引脚 6
   \draw (1.2,5.2) -- (4.60,5.2) -- (4.60,5.4) -- (5.0,5.4);
@@ -48,13 +49,13 @@
 
   % ── C1（节点 B → 地）──
   \draw (1.2,5.2) to[C] (1.2,3.4) node[ground] {};
-  \node[left] at (0.63,4.55) {$C_1$};
-  \node[left] at (0.63,4.10) {$4.7\,\mu\mathrm{F}$};
+  \node[left] at (0.78,4.55) {$C_1$};
+  \node[left] at (0.78,4.10) {$4.7\,\mu\mathrm{F}$};
 
   % ── 引脚 5 → C2 → 地（标签放右侧，避开极板与地符号）──
   \draw (8.60,4.6) -- (8.60,4.00) to[C] (8.60,2.95) node[ground] {};
-  \node[right] at (9.17,3.85) {$C_2$};
-  \node[right] at (9.17,3.40) {$0.01\,\mu\mathrm{F}$};
+  \node[right] at (9.02,3.85) {$C_2$};
+  \node[right] at (9.02,3.40) {$0.01\,\mu\mathrm{F}$};
 
   % ── 输出：R3 ──
   \draw (9.9,6.0) to[R] (11.5,6.0);
@@ -63,15 +64,15 @@
 
   % ── 两只 LED 并联 ──
   \draw (11.5,6.0) -- (11.5,5.2) to[led] (11.5,4.2) -- (11.5,3.6);
-  \node[left] at (10.90,4.70) {$VD_1$};
+  \node[left] at (11.19,4.70) {$VD_1$};
   \draw (11.5,6.0) -- (13.3,6.0) -- (13.3,5.2) to[led] (13.3,4.2) -- (13.3,3.6);
-  \node[right] at (13.75,4.70) {$VD_2$};
+  \node[right] at (13.61,4.70) {$VD_2$};
   \draw (11.5,3.6) -- (13.3,3.6);
 
   % ── R4（竖直，与标签拉开距离）──
   \draw (12.4,3.6) to[R] (12.4,2.0);
-  \node[right] at (13.05,3.05) {$R_4$};
-  \node[right] at (13.05,2.55) {$10\,\Omega$};
+  \node[right] at (12.82,3.05) {$R_4$};
+  \node[right] at (12.82,2.55) {$10\,\Omega$};
 
   % ── 扬声器 ──
   \draw (12.4,2.0) -- (12.4,1.55);
