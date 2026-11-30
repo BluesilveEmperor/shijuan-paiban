@@ -23,6 +23,7 @@
 - **语文块流 IR**：`render_chinese.py` 把 15 种 block（sechead / material / question / choices / duanju / poem / ans / scorenote …）直译成 `ywexam` 命令；`tex2chinese.py` 反向把成品 tex 解成 IR（块间文本原样保留，不丢任何写法）。6 套一模卷 × 试题/答案共 12 份，`tex→IR→tex→PDF` 往返后**页数、文本、逐页像素全部与人工排版一致**
 - **语文批量流水线**：`batch_chinese.py` 对整目录批量执行「PDF → MinerU OCR → md2chinese → render_chinese → xelatex」，产物命名为 `语文卷-<考试名>.tex/pdf` 与 `语文答案-<考试名>.tex/pdf`。考试名以文件夹名优先（去 4 位年月前缀），文件名仅在文件夹名冗长时兜底；OCR 中间结果按模式分目录缓存在 `.yw-ocr/`（vlm 沿用旧路径，pipeline 存 `.yw-ocr/*/pipeline/`），重跑不重复计费。试题卷若解析出的四选项题不足 4 组、或出现散落在正文的 `A./B./C./D.`，自动切换 vlm↔pipeline 重识别并采用更优结果。每卷同时部署 `ywexam.sty` 与 `build.py`，`python build.py` 即可一键重编全卷
 - **只读运行**：使用期间技能安装目录 `{SKILL_DIR}` 只读；每卷一次性提取/排版脚本放工作目录 `temp_scripts/`，收尾自动隐藏为 `.temp_scripts/`（Windows 同时设置隐藏属性，资源管理器默认不可见；`ACCESS-001` / `ACCESS-002`）
+- **Word 管线（语文）**：`scripts/word/tex2docx.py` 把语文卷 `.tex` 转成可编辑 `.docx`（公式为 Word 原生 OMML）；`build_templates.py --subject chinese` 生成语文试卷/参考答案 Word 模板
 - **错题卷支持**：自动解析错题文件（图片/PDF），按难度排序排版，含错因分析/正确解法/变式
 - **周练卷支持**：参数化生成周练卷（唯一版本，含 `\answern` 作答空间）
 - **图片智能处理**：8 种场景自动选择（`IMG-SCENE-001`）、并排限高、`\graphicspath` 自动对齐
