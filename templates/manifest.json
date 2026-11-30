@@ -10,7 +10,7 @@
       "file": "math/gaokao-template.tex",
       "version": "2.1",
       "exam_type": "gaokao_math",
-      "description": "高考数学新高考I卷学生版模板",
+      "description": "高考数学新高考I卷试卷模板",
       "environments": {
         "choice_single": "enumerate + tasks(4)",
         "choice_multi": "enumerate[start=9] + tasks(2)",
@@ -32,7 +32,7 @@
         "lastpage"
       ],
       "max_pages": 4,
-      "supports_teacher_version": true,
+      "supports_teacher_version": false,
       "page_format": {
         "margin": "2.5cm",
         "font_size": "12pt",
@@ -143,13 +143,11 @@
       "subject": "math",
       "dir": "math",
       "files": {
-        "student": "zhuanti_student.tex",
-        "teacher": "zhuanti_teacher.tex",
-        "onepage": "zhuanti_onepage.tex",
+        "paper": "zhuanti_student.tex",
         "content": "zhuanti_content.tex"
       },
       "exam_type": "zhuanti",
-      "description": "专题卷模板（四件套）",
+      "description": "专题卷模板（单版本；旧 student/teacher/onepage 多版本已废止，模板待重做）",
       "variable_prefix": "zhuanti",
       "supports_tiered": true,
       "max_tiers": 4
@@ -158,13 +156,11 @@
       "subject": "math",
       "dir": "math",
       "files": {
-        "student": "zhoukan_student.tex",
-        "teacher": "zhoukan_teacher.tex",
-        "onepage": "zhoukan_onepage.tex",
+        "paper": "zhoukan_student.tex",
         "content": "zhoukan_content.tex"
       },
       "exam_type": "zhoukan",
-      "description": "周练卷模板（四件套）",
+      "description": "周练卷模板（单版本；旧 student/teacher/onepage 多版本已废止，模板待重做）",
       "variable_prefix": "zhoukan",
       "modes": [
         "limited",
@@ -175,12 +171,11 @@
       "subject": "math",
       "dir": "math",
       "files": {
-        "student": "cuoti_student.tex",
-        "teacher": "cuoti_teacher.tex",
+        "paper": "cuoti_student.tex",
         "content": "cuoti_content.tex"
       },
       "exam_type": "cuoti",
-      "description": "错题卷模板（三件套）",
+      "description": "错题卷模板（单版本；旧 student/teacher 多版本已废止，模板待重做）",
       "variable_prefix": "cuoti",
       "features": [
         "difficulty_stars",

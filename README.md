@@ -24,7 +24,7 @@
 - **语文批量流水线**：`batch_chinese.py` 对整目录批量执行「PDF → MinerU OCR → md2chinese → render_chinese → xelatex」，产物命名为 `语文卷-<考试名>.tex/pdf` 与 `语文答案-<考试名>.tex/pdf`。考试名以文件夹名优先（去 4 位年月前缀），文件名仅在文件夹名冗长时兜底；OCR 中间结果按模式分目录缓存在 `.yw-ocr/`（vlm 沿用旧路径，pipeline 存 `.yw-ocr/*/pipeline/`），重跑不重复计费。试题卷若解析出的四选项题不足 4 组、或出现散落在正文的 `A./B./C./D.`，自动切换 vlm↔pipeline 重识别并采用更优结果。每卷同时部署 `ywexam.sty` 与 `build.py`，`python build.py` 即可一键重编全卷
 - **只读运行**：使用期间技能安装目录 `{SKILL_DIR}` 只读；每卷一次性提取/排版脚本放工作目录 `temp_scripts/`，收尾自动隐藏为 `.temp_scripts/`（Windows 同时设置隐藏属性，资源管理器默认不可见；`ACCESS-001` / `ACCESS-002`）
 - **错题卷支持**：自动解析错题文件（图片/PDF），按难度排序排版，含错因分析/正确解法/变式
-- **周练卷支持**：参数化生成周练卷，含学生版/教师版/每题一页版
+- **周练卷支持**：参数化生成周练卷（唯一版本，含 `\answern` 作答空间）
 - **图片智能处理**：8 种场景自动选择（`IMG-SCENE-001`）、并排限高、`\graphicspath` 自动对齐
 - **编译验证**：XeLaTeX 编译、Overfull 检测、`validate_tex.py` 规则级结构验证、`visual_verify.py` 视觉验证
 - **pip 同款进度条**：`build.py` 编译时用 rich 渲染彩色进度条（粉色进行中 / 绿色完成），未装 rich 自动回退 tqdm 彩色条，再回退纯文本；输出重定向时自动关闭
@@ -512,9 +512,9 @@ python scripts/render/render_chinese.py chinese-shiti.json -o out.tex --copy-sty
 | 条件 | 使用模板 |
 |------|---------|
 | 文件名含"答案" | `gaokao-answer-template.tex`（答案模板） |
-| 文件名含"专题"/"专项" | `zhuanti` 系列模板（四件套） |
-| 文件名含"周练"/"周测"/"周考" | `zhoukan` 系列模板（四件套） |
-| 文件名含"错题"/"纠错"/"订正" | `cuoti` 系列模板（三件套） |
+| 文件名含"专题"/"专项" | `zhuanti` 系列模板（单版本） |
+| 文件名含"周练"/"周测"/"周考" | `zhoukan` 系列模板（单版本） |
+| 文件名含"错题"/"纠错"/"订正" | `cuoti` 系列模板（单版本） |
 | 明显是高考数学试卷 | `gaokao-template.tex`（试题模板） |
 | 语文（`subject: chinese`） | `templates/chinese/ywexam.sty`（独立宏包，见「语文卷」章节） |
 | 用户明确指定 | 按指定模板 |
@@ -543,7 +543,7 @@ templates/
 
 - **cuoti 系列**：错题订正模板
   - 题型标签（蓝/橙/绿/紫）、难度星级可视化
-  - 学生版留订正空间，教师版显示错因/解法/总结/变式
+  - 单版本：错题、错误解法、错因分析、正确解法、方法总结、同类变式同卷呈现（学生版/教师版已合并）
 
 ## 图片处理
 

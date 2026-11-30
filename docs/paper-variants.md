@@ -1,18 +1,20 @@
 # 专题卷 / 周练卷 / 错题卷
 
-> 三套「四件套 / 三件套」模板的变量表。模板在 `templates/math/`，
+> 三套卷型模板的变量表。模板在 `templates/math/`，
 > `manifest.json` 的 `zhuanti` / `zhoukan` / `cuoti` 条目列出文件清单。
+> **每卷型只产出一个版本**：学生版 / 教师版 / 每题一页已合并废止（`ARTIFACT-001`）。
 
 ## 模板选择
 
 | 文件名特征 | 模板系列 | 版本 |
 |-----------|---------|------|
-| 含"专题"/"专项" | `zhuanti_*.tex` | 四件套（student/teacher/onepage/content） |
-| 含"周练"/"周测"/"周考" | `zhoukan_*.tex` | 四件套 |
-| 含"错题"/"纠错"/"订正" | `cuoti_*.tex` | 三件套（student/teacher/content） |
+| 含"专题"/"专项" | `zhuanti_*.tex` | 单版本（paper + content） |
+| 含"周练"/"周测"/"周考" | `zhoukan_*.tex` | 单版本（paper + content） |
+| 含"错题"/"纠错"/"订正" | `cuoti_*.tex` | 单版本（paper + content） |
 
-`*_content.tex` 是唯一的题目正文，被 student / teacher / onepage 三个 wrapper `\input` 共享；
+`*_content.tex` 是唯一的题目正文，由唯一 wrapper `\input` 引入；
 变量通过 `\providecommand` 定义，wrapper 可先设值再引入 content。
+（当前 wrapper 文件名仍沿用旧名 `*_student.tex`，模板重做时统一改名。）
 
 ## 专题卷变量
 
@@ -42,11 +44,10 @@
 | `cuotiSource` | 错题来源 |
 | `cuotiDate` | 日期 |
 
-错题卷结构（每道错题）：题目 → 错误解法（灰色）→ 错因分析（红，教师版可见）→
-正确解法（绿，教师版可见）→ 方法总结（棕，教师版可见）→ 同类变式（青，教师版可见）。
+错题卷结构（每道错题）：题目 → 错误解法（灰色）→ 错因分析（红）→
+正确解法（绿）→ 方法总结（棕）→ 同类变式（青），全部同卷呈现。
 
 ## 生成方式
 
-变量替换脚本 `gen_paper.py` 已归档到 `scripts/legacy/`（一次性批次工具，硬编码较多）。
-常规做法是把 `*_content.tex` 的 `{{{var}}}}` 占位符替换后，用通用版 `build.py` 编译
-student / teacher / onepage 三个 wrapper。
+变量替换脚本 `gen_paper.py` 已归档到 `scripts/legacy/`（一次性批次工具，硬编码较多，仍产出旧三版，不再使用）。
+常规做法是把 `*_content.tex` 的 `{{{var}}}}` 占位符替换后，用通用版 `build.py` 编译唯一 wrapper。
