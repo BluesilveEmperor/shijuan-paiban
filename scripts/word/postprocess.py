@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 from docx import Document
@@ -18,6 +19,14 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 from . import docxutil, omml
+
+
+_ESCAPE_RE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!$%&~^|<>])")
+
+
+def _unescape_md(text: str) -> str:
+    """单元格直接写 Word，不经 pandoc，需还原 markdown 转义。"""
+    return _ESCAPE_RE.sub(r"\1", text)
 
 
 def _write_rich(cell, text: str, *, profile, omml_map: dict,
@@ -41,7 +50,7 @@ def _write_rich(cell, text: str, *, profile, omml_map: dict,
     pos = 0
     for match in omml.MATH_RE.finditer(text):
         if match.start() > pos:
-            docxutil.add_run(p, text[pos:match.start()],
+            docxutil.add_run(p, _unescape_md(text[pos:match.start()]),
                              latin=profile.fonts.latin, cjk=profile.fonts.cjk,
                              size_pt=size, bold=bold)
         latex = match.group(1).strip()
@@ -49,11 +58,13 @@ def _write_rich(cell, text: str, *, profile, omml_map: dict,
         if xml:
             p._p.append(parse_xml(xml))
         else:
-            docxutil.add_run(p, match.group(0), latin=profile.fonts.latin,
+            docxutil.add_run(p, _unescape_md(match.group(0)),
+                             latin=profile.fonts.latin,
                              cjk=profile.fonts.cjk, size_pt=size, bold=bold)
         pos = match.end()
     if pos < len(text):
-        docxutil.add_run(p, text[pos:], latin=profile.fonts.latin,
+        docxutil.add_run(p, _unescape_md(text[pos:]),
+                         latin=profile.fonts.latin,
                          cjk=profile.fonts.cjk, size_pt=size, bold=bold)
 
 
