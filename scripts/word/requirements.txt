@@ -1,0 +1,7 @@
+# scripts/word 依赖（LaTeX → Word 模板 / 成品）
+#
+# 外部可执行文件：xelatex（TeX Live / MiKTeX）、pandoc ≥ 2.11
+# 安装：pip install -r scripts/word/requirements.txt
+
+python-docx>=1.1
+PyMuPDF>=1.24
