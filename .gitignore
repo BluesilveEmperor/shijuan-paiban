@@ -28,3 +28,4 @@ temp_scripts/
 
 # 本地 IDE 工作区配置（不入库）
 .deveco/
+templates/technology/techfig_review.pdf
