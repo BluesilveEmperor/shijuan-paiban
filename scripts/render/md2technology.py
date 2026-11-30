@@ -42,6 +42,23 @@ EXP_RE = re.compile(r"^解析\s*[:：]\s*(.+)$")
 IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 TABLE_RE = re.compile(r"<table>(.*?)</table>", re.S)
 
+# 文字水印 / 页脚噪声（只删明确的水印字样与页脚；正文里的 URL 保留）
+WATERMARK_RE = re.compile(
+    r"微信公众号|公众号\s*[:：]|微信搜索|加微信|老师微信|微信号|扫码|二维码"
+    r"|QQ\s*群|加群|抖音|小红书|bilibili"
+    r"|浙江选考技术|技术选考资讯|选考技术")
+PAGE_FOOT_RE = re.compile(
+    r"^(?:技术（信息）)?(?:试题|答案)?第\s*\d+\s*页(?:\s*（?共\s*\d+\s*页）?)?$"
+    r"|^共\s*\d+\s*页$|^[-—–]\s*\d{1,2}\s*[-—–]$")
+
+
+def is_noise(line: str) -> bool:
+    """水印 / 页脚噪声行。"""
+    s = line.strip()
+    if not s:
+        return False
+    return bool(WATERMARK_RE.search(s) or PAGE_FOOT_RE.match(s))
+
 
 def tex_escape(text: str) -> str:
     """保留 $…$ 数学段，其余转义 LaTeX 特殊字符。"""
@@ -142,6 +159,8 @@ def convert(md: str, *, answer: bool) -> str:
         line = raw.strip()
         i += 1
         if not line:
+            continue
+        if is_noise(line):
             continue
 
         # 上一行是空「解析：」→ 本行作为解析正文
