@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 # --------------------------------------------------------------------------
@@ -108,6 +109,7 @@ class TemplateSpec:
     header_right: str | None = None
     header_color: tuple[int, int, int] | None = None
     head_rule_pt: float | None = None
+    uses_primary_color: bool = False
 
     def effective_page(self, profile: SubjectProfile) -> PageSpec:
         return self.page or profile.page
@@ -119,6 +121,18 @@ class TemplateSpec:
 def load_profile(subject: str = "english") -> SubjectProfile:
     mod = importlib.import_module(f".specs.{subject}", package=__package__)
     return mod.PROFILE
+
+
+def available_subjects() -> list[str]:
+    directory = Path(__file__).resolve().parent / "specs"
+    return sorted(p.stem for p in directory.glob("*.py")
+                  if p.stem != "__init__")
+
+
+def default_subject() -> str:
+    """每个学科分支只保留一份 spec，默认就取它。"""
+    subjects = available_subjects()
+    return subjects[0] if len(subjects) == 1 else "english"
 
 
 def load_templates(subject: str = "english") -> list[TemplateSpec]:

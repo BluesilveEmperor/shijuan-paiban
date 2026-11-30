@@ -137,7 +137,7 @@ def build_reference(profile, out_path: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="生成 Word 模板")
-    parser.add_argument("--subject", default="english")
+    parser.add_argument("--subject", default=wspec.default_subject())
     parser.add_argument("--all", action="store_true", help="生成该学科全部模板")
     parser.add_argument("--only", default=None, help="只生成指定 key")
     parser.add_argument("--reference-only", action="store_true")

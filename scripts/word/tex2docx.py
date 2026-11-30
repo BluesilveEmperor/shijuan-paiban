@@ -41,7 +41,7 @@ def detect_mode(tex_text: str, filename: str, override: str | None) -> str:
         return override
     if "answers" in tex_text.split(r"\begin{document}")[0]:
         return "answers"
-    if any(key in filename for key in ("答案", "answers", "_ans")):
+    if any(key in filename for key in ("答案", "answer", "_ans", "daan")):
         return "answers"
     return "student"
 
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="LaTeX 试卷 → Word")
     parser.add_argument("tex")
     parser.add_argument("-o", "--outdir", default=".")
-    parser.add_argument("--subject", default="english")
+    parser.add_argument("--subject", default=wspec.default_subject())
     parser.add_argument("--mode", choices=["student", "answers"], default=None)
     parser.add_argument("--dpi", type=int, default=600)
     parser.add_argument("--keep-md", action="store_true")

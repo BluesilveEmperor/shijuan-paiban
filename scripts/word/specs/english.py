@@ -81,13 +81,15 @@ TEMPLATES = [
                  page=PageSpec(top_cm=0.6, bottom_cm=0.6, left_cm=0.6,
                                right_cm=0.6, header_cm=0.3, footer_cm=0.4),
                  footer="英语答题卡　第 {PAGE} 页（共 {NUMPAGES} 页）",
-                 footer_color=PRIMARY, footer_bold=True),
+                 footer_color=PRIMARY, footer_bold=True,
+                 uses_primary_color=True),
     TemplateSpec(key="answer_sheet_id", file="english/answer_sheet_id.docx",
                  title="英语答题卡（考生号版）",
                  page=PageSpec(top_cm=0.6, bottom_cm=0.6, left_cm=0.6,
                                right_cm=0.6, header_cm=0.3, footer_cm=0.4),
                  footer="英语答题卡　第 {PAGE} 页（共 {NUMPAGES} 页）",
-                 footer_color=PRIMARY, footer_bold=True),
+                 footer_color=PRIMARY, footer_bold=True,
+                 uses_primary_color=True),
 ]
 
 

@@ -92,9 +92,9 @@ def verify_one(docx_path: Path, spec_obj, profile) -> Checker:
     if not spec_obj.answer_mode:
         c.check(len(doc.tables) >= 1, "包含表格", f"{len(doc.tables)} 个")
 
-    if spec_obj.key.startswith("answer_sheet"):
+    if spec_obj.uses_primary_color and profile.primary_color:
         xml = doc.element.xml
-        hex_color = "{:02X}{:02X}{:02X}".format(*(profile.primary_color or (0, 0, 0)))
+        hex_color = "{:02X}{:02X}{:02X}".format(*profile.primary_color)
         c.check(hex_color in xml, "答题卡主色", hex_color)
         c.check(len(doc.tables) >= 5, "答题卡表格数", str(len(doc.tables)))
 
@@ -134,7 +134,7 @@ def verify_reference(path: Path, profile) -> Checker:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Word 模板结构断言")
-    parser.add_argument("--subject", default="english")
+    parser.add_argument("--subject", default=wspec.default_subject())
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--only", default=None)
     args = parser.parse_args(argv)

@@ -13,10 +13,48 @@ from pathlib import Path
 from docx import Document
 from docx.enum.table import WD_ROW_HEIGHT_RULE, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-from . import docxutil
+from . import docxutil, omml
+
+
+def _write_rich(cell, text: str, *, profile, omml_map: dict,
+                align=WD_ALIGN_PARAGRAPH.LEFT, size_pt: float | None = None,
+                line_pt: float | None = None, bold: bool = False,
+                style: str | None = None) -> None:
+    """写单元格：文本 + $...$ 转成 OMML（失败则保留原文）。"""
+    docxutil.clear_cell(cell)
+    p = cell.paragraphs[0]
+    if style:
+        try:
+            p.style = style
+        except KeyError:
+            pass
+    p.alignment = align
+    if line_pt is not None:
+        p.paragraph_format.line_spacing = Pt(line_pt)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    size = size_pt if size_pt is not None else profile.fonts.size_pt
+    pos = 0
+    for match in omml.MATH_RE.finditer(text):
+        if match.start() > pos:
+            docxutil.add_run(p, text[pos:match.start()],
+                             latin=profile.fonts.latin, cjk=profile.fonts.cjk,
+                             size_pt=size, bold=bold)
+        latex = match.group(1).strip()
+        xml = omml_map.get(latex)
+        if xml:
+            p._p.append(parse_xml(xml))
+        else:
+            docxutil.add_run(p, match.group(0), latin=profile.fonts.latin,
+                             cjk=profile.fonts.cjk, size_pt=size, bold=bold)
+        pos = match.end()
+    if pos < len(text):
+        docxutil.add_run(p, text[pos:], latin=profile.fonts.latin,
+                         cjk=profile.fonts.cjk, size_pt=size, bold=bold)
 
 
 def _insert_table_after(paragraph, doc, rows: int, cols: int,
@@ -34,7 +72,7 @@ def _insert_table_after(paragraph, doc, rows: int, cols: int,
     return table
 
 
-def _replace_grid(doc, paragraph, block: dict, profile) -> int:
+def _replace_grid(doc, paragraph, block: dict, profile, omml_map: dict) -> int:
     items = block.get("items") or []
     cols = max(1, int(block.get("cols") or 1))
     rows = math.ceil(len(items) / cols) if items else 1
@@ -53,16 +91,15 @@ def _replace_grid(doc, paragraph, block: dict, profile) -> int:
                 continue
             label = chr(base + idx)
             text = f"{label}. {items[idx]}".strip()
-            docxutil.write_cell(cell, text,
-                                latin=profile.fonts.latin, cjk=profile.fonts.cjk,
-                                size_pt=profile.fonts.size_pt,
-                                line_pt=profile.fonts.line_pt,
-                                align=WD_ALIGN_PARAGRAPH.LEFT)
+            _write_rich(cell, text, profile=profile, omml_map=omml_map,
+                        size_pt=profile.fonts.size_pt,
+                        line_pt=profile.fonts.line_pt,
+                        style=block.get("cell_style"))
             idx += 1
     return 1
 
 
-def _replace_cloze(doc, paragraph, block: dict, profile) -> int:
+def _replace_cloze(doc, paragraph, block: dict, profile, omml_map: dict) -> int:
     items = block.get("items") or ["", "", "", ""]
     text_w = profile.page.text_width_cm
     widths = [1.1] + [(text_w - 1.1) / 4] * 4
@@ -70,20 +107,20 @@ def _replace_cloze(doc, paragraph, block: dict, profile) -> int:
     if block.get("indent_cm"):
         docxutil.set_table_indent(table, float(block["indent_cm"]))
     no = block.get("no", "")
-    docxutil.write_cell(table.cell(0, 0), f"{no}." if no else "",
-                        latin=profile.fonts.latin, cjk=profile.fonts.cjk,
-                        size_pt=profile.fonts.size_pt,
-                        line_pt=profile.fonts.line_pt)
+    _write_rich(table.cell(0, 0), f"{no}." if no else "",
+                profile=profile, omml_map=omml_map,
+                size_pt=profile.fonts.size_pt, line_pt=profile.fonts.line_pt,
+                style=block.get("cell_style"))
     for i, item in enumerate(items[:4]):
-        docxutil.write_cell(table.cell(0, i + 1),
-                            f"{'ABCD'[i]}. {item}",
-                            latin=profile.fonts.latin, cjk=profile.fonts.cjk,
-                            size_pt=profile.fonts.size_pt,
-                            line_pt=profile.fonts.line_pt)
+        _write_rich(table.cell(0, i + 1), f"{'ABCD'[i]}. {item}",
+                    profile=profile, omml_map=omml_map,
+                    size_pt=profile.fonts.size_pt,
+                    line_pt=profile.fonts.line_pt,
+                    style=block.get("cell_style"))
     return 1
 
 
-def _replace_table(doc, paragraph, block: dict, profile) -> int:
+def _replace_table(doc, paragraph, block: dict, profile, omml_map: dict) -> int:
     rows = block.get("rows") or []
     if not rows:
         return 0
@@ -94,10 +131,10 @@ def _replace_table(doc, paragraph, block: dict, profile) -> int:
     for r, row in enumerate(rows):
         for c in range(cols):
             text = row[c] if c < len(row) else ""
-            docxutil.write_cell(table.cell(r, c), text,
-                                latin=profile.fonts.latin, cjk=profile.fonts.cjk,
-                                size_pt=profile.fonts.size_pt,
-                                line_pt=profile.fonts.line_pt)
+            _write_rich(table.cell(r, c), text, profile=profile,
+                        omml_map=omml_map, size_pt=profile.fonts.size_pt,
+                        line_pt=profile.fonts.line_pt,
+                        style=block.get("cell_style"))
     return 1
 
 
@@ -135,6 +172,16 @@ def apply(docx_path: Path, blocks: list[dict], profile,
             docxutil.set_paragraph_line_at_least(
                 paragraph, max(profile.fonts.size_pt, 14) * 1.4)
     by_id = {b["id"]: b for b in blocks}
+
+    texts: list[str] = []
+    for block in blocks:
+        if block.get("type") in ("grid", "cloze"):
+            texts.extend(block.get("items") or [])
+        elif block.get("type") == "table":
+            for row in block.get("rows") or []:
+                texts.extend(row)
+    omml_map = omml.convert_many(omml.collect(texts))
+
     replaced = {"grid": 0, "cloze": 0, "writing": 0, "unmatched": 0}
     for paragraph in list(doc.paragraphs):
         key = paragraph.text.strip()
@@ -142,14 +189,16 @@ def apply(docx_path: Path, blocks: list[dict], profile,
             continue
         block = by_id[key]
         if block["type"] == "grid":
-            replaced["grid"] += _replace_grid(doc, paragraph, block, profile)
+            replaced["grid"] += _replace_grid(doc, paragraph, block, profile,
+                                              omml_map)
         elif block["type"] == "cloze":
-            replaced["cloze"] += _replace_cloze(doc, paragraph, block, profile)
+            replaced["cloze"] += _replace_cloze(doc, paragraph, block, profile,
+                                                omml_map)
         elif block["type"] == "writing":
             replaced["writing"] += _replace_writing(doc, paragraph, block, profile)
         elif block["type"] == "table":
             replaced["table"] = replaced.get("table", 0) + _replace_table(
-                doc, paragraph, block, profile)
+                doc, paragraph, block, profile, omml_map)
         elif block["type"] == "rule":
             replaced["rule"] = replaced.get("rule", 0) + _replace_rule(
                 doc, paragraph, block, profile)

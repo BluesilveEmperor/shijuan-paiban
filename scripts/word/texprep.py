@@ -23,19 +23,28 @@ SPECIAL_RE = re.compile(r"(\\[A-Za-z]+\*?|\\.|\$[^$]*\$)")
 MD_SPECIALS = set("*_[]#<>|`")
 
 LIST_BEGINS = ("enumerate", "examenum", "itemize")
-SKIP_COMMANDS = {
+SKIP_NOARG = {  # 声明式命令：不接参数，仅删除命令本身
     "\\large", "\\Large", "\\LARGE", "\\huge", "\\Huge", "\\small",
     "\\footnotesize", "\\scriptsize", "\\tiny", "\\normalsize",
     "\\centering", "\\raggedright", "\\raggedleft", "\\noindent", "\\par",
     "\\newline", "\\linebreak", "\\pagebreak", "\\clearpage", "\\newpage",
-    "\\vspace", "\\hspace", "\\vfill", "\\hfill", "\\medskip", "\\bigskip",
-    "\\smallskip", "\\label", "\\zihao", "\\bfseries", "\\kaishu", "\\heiti",
-    "\\songti", "\\rmfamily", "\\sffamily", "\\ttfamily", "\\selectfont",
-    "\\allowdisplaybreaks", "\\displaystyle", "\\limits", "\\nolimits",
-    "\\protect", "\\relax", "\\ignorespaces", "\\unskip", "\\hrule",
+    "\\vfill", "\\hfill", "\\medskip", "\\bigskip", "\\smallskip",
+    "\\bfseries", "\\kaishu", "\\heiti", "\\songti", "\\rmfamily",
+    "\\sffamily", "\\ttfamily", "\\selectfont", "\\allowdisplaybreaks",
+    "\\displaystyle", "\\limits", "\\nolimits", "\\protect", "\\relax",
+    "\\ignorespaces", "\\unskip", "\\hrule", "\\raggedbottom",
     "\\tierA", "\\tierB", "\\tierC", "\\tierD", "\\mcqCount", "\\msqCount",
     "\\blankCount", "\\saqCount", "\\weekNumber", "\\weekFocus",
 }
+
+SKIP_WITH_ARG = {  # 接一个参数的命令：连同参数一起删除
+    "\\vspace", "\\hspace", "\\label", "\\zihao", "\\setlength",
+    "\\addtolength", "\\arraystretch", "\\pagenumbering", "\\pagestyle",
+    "\\thispagestyle", "\\graphicspath", "\\hypersetup", "\\setlist",
+    "\\settasks",
+}
+
+SKIP_COMMANDS = SKIP_NOARG | SKIP_WITH_ARG
 
 
 @dataclass
@@ -140,17 +149,30 @@ def _strip_par(line: str) -> str:
 _DEFINE_RE = re.compile(
     r"\\(?:providecommand|newcommand|renewcommand)\s*\{\\(\w+)\}"
     r"\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}")
+_NUMEXPR_RE = re.compile(r"\\numexpr([0-9+\-*/() ]+)\\relax")
+_PLACEHOLDER_VALUES = {"日期", "班级", "姓名", "年级", "专题名", "错题来源"}
+
+
+def _eval_numexpr(match: re.Match) -> str:
+    expr = match.group(1)
+    try:
+        return str(int(eval(expr, {"__builtins__": {}}, {})))  # noqa: S307
+    except Exception:  # noqa: BLE001
+        return "0"
 
 
 def expand_macros(text: str) -> str:
-    """展开 \\providecommand/\\newcommand 的简单赋值（模板里的计数/名称变量）。"""
+    """展开 \\providecommand 的简单赋值，并求值 \\numexpr 计数。"""
     defs: dict[str, str] = {}
     for name, value in _DEFINE_RE.findall(text):
         defs.setdefault(name, value)
     text = _DEFINE_RE.sub("", text)
     for name, value in defs.items():
+        if value.strip() in _PLACEHOLDER_VALUES:
+            value = "＿＿＿＿"
         text = re.sub(r"\\" + re.escape(name) + r"(?![A-Za-z])",
                       lambda m, v=value: v, text)
+    text = _NUMEXPR_RE.sub(_eval_numexpr, text)
     return text
 
 
@@ -163,6 +185,16 @@ def circled(n: str) -> str:
     except ValueError:
         return n
     return _CIRCLED[idx] if 0 <= idx < len(_CIRCLED) else n
+
+
+def _roman(number: int) -> str:
+    values = ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
+    out = []
+    for value, symbol in values:
+        while number >= value:
+            out.append(symbol)
+            number -= value
+    return "".join(out) or "i"
 
 
 # --------------------------------------------------------------------------
@@ -192,7 +224,7 @@ class Inliner:
             token = match.group(0)
             i = match.end()
             if token.startswith("$"):
-                out.append(token)
+                out.append(self._math(token))
             elif token.startswith("\\"):
                 rendered, i = self._command(token, text, i)
                 if rendered is not None:
@@ -201,6 +233,22 @@ class Inliner:
         if pos < len(text):
             out.append(escape_md(text[pos:]))
         return "".join(out)
+
+    _MATH_ALIASES = {
+        r"\Parallel": r"\parallel",
+        r"\mi": r"\mathrm{i}",
+        r"\me": r"\mathrm{e}",
+    }
+
+    def _math(self, token: str) -> str:
+        """$...$ 透传前把模板自定义符号换成 pandoc 认识的标准 LaTeX。"""
+        if not (token.startswith("$") and token.endswith("$") and len(token) > 2):
+            return token
+        inner = token[1:-1]
+        for src, dst in self._MATH_ALIASES.items():
+            inner = re.sub(re.escape(src) + r"(?![A-Za-z])",
+                           lambda m, v=dst: v, inner)
+        return "$" + inner + "$"
 
     def _command(self, token: str, text: str, i: int):
         name = token
@@ -243,6 +291,12 @@ class Inliner:
                         f'{{custom-style="{span["style"]}"}}'), i
             if kind == "circled":
                 return circled(arg), i
+            if kind == "stars":
+                try:
+                    count = max(0, min(5, int(arg.strip() or 0)))
+                except ValueError:
+                    count = 0
+                return "★" * count, i
             return (f'[{self.inline(arg)}]'
                     f'{{custom-style="{span["style"]}"}}'), i
 
@@ -283,7 +337,10 @@ class Inliner:
         if base in ("\\textsuperscript", "\\textsubscript", "\\text"):
             arg, i = _read_group(text, i)
             return self.inline(arg), i
-        if base in SKIP_COMMANDS:
+        if base in SKIP_WITH_ARG:
+            _, j = _read_group(text, i)
+            return "", (j if j > i else i)
+        if base in SKIP_NOARG:
             return "", i
 
         # 未知命令：保留其后花括号内容
@@ -338,20 +395,21 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
     blocks: list[dict] = []
     labels: dict[str, str] = {}
     counter = 0
-    list_stack: list[str] = []
+    list_state: list[dict] = []
 
     def next_token(kind: str) -> str:
         nonlocal counter
         counter += 1
         return f"@@{kind}{counter:04d}@@"
 
-    def indent() -> str:
-        return "    " * len(list_stack)
-
     def emit_line(content: str, *, blank: bool = True) -> None:
-        result.append(indent() + content)
-        if blank and not list_stack:
+        result.append(content)
+        if blank:
             result.append("")
+
+    def emit_token(token: str) -> None:
+        result.append(token)
+        result.append("")
 
     def emit_div(style: str, content: str) -> None:
         result.append(f'::: {{custom-style="{style}"}}')
@@ -365,6 +423,8 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
         line = raw.strip()
         i += 1
         if not line:
+            continue
+        if line.startswith("%"):
             continue
 
         # ---- solution 环境 ----
@@ -380,10 +440,18 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                 if style:
                     emit_div(style, "\u00a0")
             else:
+                answer_style = solution_cfg.get("answer_style")
+                parts: list[str] = []
                 for part in body:
                     part = _strip_par(part)
                     if part:
-                        emit_line(_protect_block_start(inliner.inline(part)))
+                        parts.append(_protect_block_start(inliner.inline(part)))
+                if parts:
+                    if answer_style:
+                        emit_div(answer_style, "\n\n".join(parts))
+                    else:
+                        for part in parts:
+                            emit_line(part)
             continue
 
         # ---- notice ----
@@ -400,10 +468,15 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
             label = conv.get("notice_label")
             if label:
                 content.insert(0, f"**{label}**")
-            if notice_style and content:
-                result.append(f'::: {{custom-style="{notice_style}"}}')
-                result.append("\n\n".join(content))
-                result.append(":::")
+            if content:
+                if notice_style:
+                    result.append(f'::: {{custom-style="{notice_style}"}}')
+                    result.append("\n\n".join(content))
+                    result.append(":::")
+                else:
+                    for item in content:
+                        result.append(item)
+                        result.append("")
                 result.append("")
             continue
 
@@ -422,9 +495,11 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
             continue
 
         # ---- tabular ----
-        if line.startswith("\\begin{tabular}"):
+        if "\\begin{tabular}" in line:
             body = []
-            while i < len(lines) and not lines[i].strip().startswith("\\end{tabular}"):
+            if line.split("\\begin{tabular}", 1)[1].strip():
+                body.append(line.split("\\begin{tabular}", 1)[1].strip())
+            while i < len(lines) and "\\end{tabular}" not in lines[i]:
                 body.append(lines[i].strip())
                 i += 1
             if i < len(lines):
@@ -432,27 +507,46 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
             rows = _parse_tabular("\n".join(body), inliner)
             if rows:
                 token = next_token("TABLE")
-                blocks.append({"id": token, "type": "table", "rows": rows})
-                emit_line(token)
+                blocks.append({"id": token, "type": "table", "rows": rows,
+                               "cell_style": conv.get("table_cell_style")})
+                emit_token(token)
             continue
 
-        # ---- 列表 ----
-        m_list = re.match(r"\\begin\{(\w+\*?)\}", line)
+        # ---- 列表（渲染成显式编号段落，避免 Markdown 列表打断表格定位）----
+        m_list = re.match(r"\\begin\{(\w+\*?)\}(?:\[([^\]]*)\])?", line)
         if m_list and m_list.group(1) in list_kinds:
-            list_stack.append(list_kinds[m_list.group(1)])
+            kind = list_kinds[m_list.group(1)]
+            start = 1
+            args = m_list.group(2) or ""
+            start_match = re.search(r"start\s*=\s*(\d+)", args)
+            if start_match:
+                start = int(start_match.group(1))
+            list_state.append({"kind": kind, "n": start - 1})
             continue
         m_end = re.match(r"\\end\{(\w+\*?)\}", line)
         if m_end and m_end.group(1) in list_kinds:
-            if list_stack:
-                list_stack.pop()
-            if not list_stack:
-                result.append("")
+            if list_state:
+                list_state.pop()
+            result.append("")
             continue
         if line.startswith("\\item"):
-            marker = "1." if (list_stack and list_stack[-1] == "ol") else "-"
             content = line[5:].strip()
-            emit_line(f"{marker} {_protect_block_start(inliner.inline(content))}",
-                      blank=False)
+            level = len(list_state)
+            kind = list_state[-1]["kind"] if list_state else "ol"
+            if kind == "ul":
+                label = "· "
+            else:
+                list_state[-1]["n"] += 1
+                number = list_state[-1]["n"]
+                if level <= 1:
+                    label = f"{number}. "
+                elif level == 2:
+                    label = f"（{number}）"
+                else:
+                    label = f"（{_roman(number)}）"
+            style = conv.get("list_item_style", "题目")
+            emit_div(style, _protect_block_start(
+                label + inliner.inline(content)))
             continue
 
         # ---- 环境：choices / cloze / tasks ----
@@ -480,7 +574,7 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                 "cell_style": cfg.get("cell_style", "选项"),
                 "indent_cm": cfg.get("indent_cm", 0),
             })
-            emit_line(token)
+            emit_token(token)
             continue
 
         # ---- 完形单行 \cz ----
@@ -500,7 +594,7 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                                "items": args[1:5], "cell_style":
                                cz.get("cell_style", "选项"),
                                "indent_cm": cz.get("indent_cm", 0)})
-                emit_line(token)
+                emit_token(token)
             continue
 
         # ---- 未处理的环境标记 ----
@@ -512,15 +606,18 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
             token = next_token("RULE")
             blocks.append({"id": token, "type": "rule",
                            "style": rule_style})
-            emit_line(token)
+            emit_token(token)
             continue
 
         # ---- \noindent\textbf{一、选择题…} 形式的题型标题 ----
         bold_prefix = conv.get("bold_heading_prefix")
         if bold_prefix and line.startswith(bold_prefix):
             arg, _ = _read_group(line, len(bold_prefix))
-            emit_div(conv.get("bold_heading_style", "题型标题"),
-                     inliner.inline(arg))
+            style = conv.get("bold_heading_style", "题型标题")
+            marker = conv.get("notice_heading")
+            if notice_style and marker and marker in arg:
+                style = notice_style
+            emit_div(style, inliner.inline(arg))
             continue
 
         # ---- 卷头 ----
@@ -569,7 +666,7 @@ def convert(tex_text: str, *, conv: dict, mode: str = "student",
                 token = next_token("WRITE")
                 blocks.append({"id": token, "type": "writing", "lines": n,
                                "style": style})
-                emit_line(token)
+                emit_token(token)
             else:
                 arg, _ = _read_group(line, len(cmd))
                 emit_div(style, inliner.inline(arg))
