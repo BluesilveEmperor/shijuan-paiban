@@ -45,10 +45,10 @@
   \node[left] at (2.70,5.45) {$R_{p1}$};
 
   % ── IC1 的 3 脚 → 继电器 J1（统一符号）──
-  \draw (6.40,7.0) -- (6.35,7.0);
+  \draw (6.40,7.0) -- (6.875,7.0);
   \pic at (6.60,5.30) {techrelay={$J_1$}};
-  \node[right, font=\scriptsize] at (7.75,5.80) {$VD_1$};
-  \draw (6.85,4.95) -- (6.85,4.55) node[ground] {};
+  \node[right, font=\scriptsize] at (7.68,6.00) {$VD_1$};
+  \draw (6.875,4.75) -- (6.875,4.50) node[ground] {};
 
 % ── 虚线框 1：J1 触点换向 + 电机 ──
   \draw[dashed] (8.80,4.60) rectangle (11.80,8.40);
@@ -112,9 +112,9 @@
   \draw (19.30,6.10) node[npn, anchor=B] (vt1) {};
   \node[left, font=\scriptsize] at (18.80,5.72) {$VT_1$};
   \draw (vt1.E) -- (19.30,5.75) -- (19.30,5.35) node[ground] {};
-  \draw (vt1.C) -- (19.30,6.50);
+  \draw (vt1.C) -- (19.325,6.65);
 
-  \pic at (19.05,6.85) {techrelay={$J_2$}};
-  \node[right, font=\scriptsize] at (20.20,7.35) {$VD_2$};
-  \draw (18.80,8.55) -- (18.80,10.20);
+  \pic at (19.05,7.20) {techrelay={$J_2$}};
+  \node[right, font=\scriptsize] at (20.26,7.60) {$VD_2$};
+  \draw (19.325,8.90) -- (19.325,10.20);
 \end{circuitikz}
