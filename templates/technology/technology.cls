@@ -22,12 +22,12 @@
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 
-\LoadClass[UTF8,11pt,a4paper,oneside]{ctexart}
+\LoadClass[UTF8,zihao=5,a4paper,oneside]{ctexart}
 
 % ------------------------------ 页面 ------------------------------
 \RequirePackage{geometry}
 \geometry{a4paper, margin=2.5cm, footskip=1cm}
-\linespread{1.3}\selectfont
+\linespread{1.25}\selectfont
 \setlength{\emergencystretch}{2em}
 
 % ------------------------------ 页码 ------------------------------

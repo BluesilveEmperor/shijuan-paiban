@@ -58,25 +58,29 @@
 \NewDocumentCommand{\examtitle}{m+m}{%
   \begin{center}
     {\ywhei\bfseries\zihao{3} #1}\par
-    \vspace{0.3em}
-    {\ywhei\bfseries\zihao{2} #2}\par
+    \if\relax\detokenize{#2}\relax\else
+      \vspace{0.3em}
+      {\ywhei\bfseries\zihao{2} #2}\par
+    \fi
   \end{center}}
 %% \answertitle{…期末调研考试}{技术试题解析版}
 \NewDocumentCommand{\answertitle}{m+m}{%
   \begin{center}
     {\ywhei\bfseries\zihao{3} #1}\par
-    \vspace{0.3em}
-    {\ywhei\bfseries\zihao{2} #2}\par
+    \if\relax\detokenize{#2}\relax\else
+      \vspace{0.3em}
+      {\ywhei\bfseries\zihao{2} #2}\par
+    \fi
   \end{center}}
 
 %% \notetext{本卷满分 100 分，考试时间 90 分钟。}
 \NewDocumentCommand{\notetext}{m}{\par\noindent{\ywkai #1}\par\vspace{0.2em}}
 
 %% ---------------- 部分 / 题型标题 ----------------
-%% \parthead{第一部分}{信息技术}{共 50 分}
+%% \parthead{第一部分}{信息技术}{（50 分）}
 \NewDocumentCommand{\parthead}{m+m+m}{%
-  \par\vspace{0.6em}\noindent
-  {\ywhei\bfseries\zihao{4} #1\quad #2}\hfill{\zihao{5}（#3）}\par
+  \par\vspace{0.5em}\noindent
+  {\ywhei\bfseries\zihao{4} #1\hspace{0.8em}#2#3}\par
   \vspace{0.15em}}
 %% \sectionhead{一、选择题（本大题共12小题，每小题2分，共24分…）}
 \NewDocumentCommand{\sectionhead}{m}{%
@@ -107,6 +111,18 @@
     \includegraphics[width=#1]{#2}\par
     \vspace{2pt}{\zihao{5} #3}
   \end{center}}
+%% \figpair{题干文本}{图}{图宽比例}{题图说明}
+%% 题干左、图右并排（通用技术卷常见排法）
+\NewDocumentCommand{\figpair}{m+m+m+m}{%
+  \par\noindent
+  \begin{minipage}[t]{\dimexpr 1\textwidth-#3-0.6em\relax}
+    \vspace{0pt}#1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{#3}
+    \vspace{0pt}\centering
+    \includegraphics[width=\linewidth]{#2}\par
+    \vspace{1pt}{\zihao{5} #4}
+  \end{minipage}\par}
 
 %% ---------------- 填空 / 符号 ----------------
 %% 下划线填空（默写、补全程序等）：\blank 或 \blank[4em]
