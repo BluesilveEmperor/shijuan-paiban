@@ -1,47 +1,68 @@
-% 第 25 题：NE555 多谐振荡电路（circuitikz 重绘）
-\begin{circuitikz}[font=\small, scale=0.95, transform shape]
-  % ── 电源 ──
-  \draw (5.0,6.4) node[above] {$V_{CC}=5\,\mathrm{V}$} -- (5.0,6.0);
-  \draw (0.8,6.0) -- (9.6,6.0);
+% 第 25 题：NE555 多谐振荡电路（circuitikz 重绘，标签手工定位避免重叠）
+\begin{circuitikz}[font=\small, scale=1.0]
+  % ── 电源导轨 ──
+  \draw (1.5,8.2) -- (14.2,8.2);
+  \draw (7.9,8.2) -- (7.9,8.6) node[above] {$V_{CC}=5\,\mathrm{V}$};
 
   % ── NE555 ──
-  \draw (3.6,2.0) rectangle (6.4,4.6);
-  \node at (5.0,3.3) {NE555};
-  \node[font=\scriptsize, anchor=east] at (3.56,4.10) {7};
-  \node[font=\scriptsize, anchor=east] at (3.56,3.25) {6};
-  \node[font=\scriptsize, anchor=east] at (3.56,2.55) {2};
-  \node[font=\scriptsize, anchor=west] at (6.44,3.30) {3};
-  \node[font=\scriptsize] at (4.30,4.78) {4};
-  \node[font=\scriptsize] at (5.70,4.78) {8};
-  \node[font=\scriptsize] at (4.30,1.82) {1};
-  \node[font=\scriptsize] at (5.70,1.82) {5};
+  \draw (5.6,4.4) rectangle (9.4,7.2);
+  \node at (7.5,5.8) {NE555};
+  % 引脚号（紧贴框内边缘）
+  \node[font=\scriptsize, anchor=east] at (5.56,6.72) {7};
+  \node[font=\scriptsize, anchor=east] at (5.56,6.12) {6};
+  \node[font=\scriptsize, anchor=east] at (5.56,5.32) {2};
+  \node[font=\scriptsize, anchor=west] at (9.44,5.92) {3};
+  \node[font=\scriptsize] at (6.40,7.42) {4};
+  \node[font=\scriptsize] at (8.60,7.42) {8};
+  \node[font=\scriptsize] at (6.40,4.18) {1};
+  \node[font=\scriptsize] at (8.60,4.18) {5};
 
   % 4、8 接 VCC；1 接地
-  \draw (4.30,4.6) -- (4.30,5.15) -- (5.70,5.15) -- (5.70,4.6);
-  \draw (5.00,5.15) -- (5.00,6.0);
-  \draw (4.30,2.0) -- (4.30,1.35) node[ground] {};
+  \draw (6.40,7.2) -- (6.40,7.8) -- (8.60,7.8) -- (8.60,7.2);
+  \draw (7.90,7.8) -- (7.90,8.2);
+  \draw (6.40,4.4) -- (6.40,3.5) node[ground] {};
 
-  % ── R1: VCC → pin7 ──
-  \draw (0.8,6.0) -- (0.8,4.10) to[R, l=$R_1$, a=$2\,\mathrm{k}\Omega$] (3.6,4.10);
+  % ── R1：VCC → 引脚 7 ──
+  \draw (1.5,8.2) -- (1.5,6.6) to[R] (3.6,6.6) -- (5.0,6.6);
+  \node[left] at (1.42,7.55) {$R_1$};
+  \node[left] at (1.42,7.10) {$2\,\mathrm{k}\Omega$};
 
-  % ── R2: pin7 → pin6/2 节点 ──
-  \draw (0.8,4.10) -- (0.8,3.25);
-  \draw (0.8,3.25) to[R, l_=$R_2$, a=$200\,\mathrm{k}\Omega$] (0.8,2.25);
-  \draw (0.8,3.25) -- (3.6,3.25);
-  \draw (0.8,2.25) -- (0.8,1.30) to[C, l_=$C_1$, a=$4.7\,\mu\mathrm{F}$] (0.8,0.35) node[ground] {};
-  \draw (0.8,2.25) -- (2.0,2.25) -- (2.0,2.55) -- (3.6,2.55);
+  % ── R2：引脚 7 → 引脚 6/2 节点（B）──
+  \draw (1.5,6.6) to[R] (1.5,5.2);
+  \node[left] at (1.42,6.05) {$R_2$};
+  \node[left] at (1.42,5.62) {$200\,\mathrm{k}\Omega$};
+  \draw (1.5,5.2) -- (5.0,5.2);
+  \draw (5.0,6.0) -- (4.2,6.0) -- (4.2,5.2);
 
-  % ── pin5 旁路 ──
-  \draw (5.70,2.0) -- (5.70,1.15) to[C, l=$C_2$, a=$0.01\,\mu\mathrm{F}$] (5.70,0.30) node[ground] {};
+  % ── C1：节点 B → 地 ──
+  \draw (1.5,5.2) to[C] (1.5,3.9) node[ground] {};
+  \node[left] at (1.42,4.72) {$C_1$};
+  \node[left] at (1.42,4.28) {$4.7\,\mu\mathrm{F}$};
 
-  % ── 输出：R3 → 两只 LED → 扬声器 ──
-  \draw (6.4,3.30) to[R, l=$R_3$, a=$200\,\Omega$] (7.6,3.30);
-  \draw (7.6,3.30) -- (7.6,2.55);
-  \draw (7.6,2.55) to[led, l=$VD_1$, a=red] (7.6,1.55);
-  \draw (7.6,1.55) -- (9.0,1.55);
-  \draw (7.6,3.30) -- (9.0,3.30) -- (9.0,2.55);
-  \draw (9.0,2.55) to[led, l=$VD_2$, a=red] (9.0,1.55);
-  \draw (9.0,1.55) to[R, l=$R_4$, a=$10\,\Omega$] (10.2,1.55) -- (10.2,0.60);
-  \draw (7.6,1.55) -- (10.2,1.55);
-  \draw (10.2,0.60) node[ground] {};
+  % ── 引脚 5 旁路电容 C2 ──
+  \draw (8.60,4.4) -- (8.60,3.6) to[C] (8.60,2.7) node[ground] {};
+  \node[right] at (8.68,3.15) {$C_2$};
+  \node[right] at (8.68,2.72) {$0.01\,\mu\mathrm{F}$};
+
+  % ── 输出：R3 → VD1/VD2 → R4 → 扬声器 ──
+  \draw (9.4,5.8) -- (10.0,5.8) to[R] (11.6,5.8);
+  \node[above] at (10.80,5.92) {$R_3$};
+  \node[below] at (10.80,5.70) {$200\,\Omega$};
+
+  \draw (11.6,5.8) -- (11.6,5.1) to[led] (11.6,4.1) -- (11.6,3.4);
+  \node[left] at (11.52,4.78) {$VD_1$};
+  \draw (13.4,5.8) -- (13.4,5.1) to[led] (13.4,4.1) -- (13.4,3.4);
+  \node[right] at (13.48,4.78) {$VD_2$};
+  \draw (11.6,5.8) -- (13.4,5.8);
+  \draw (11.6,3.4) -- (13.4,3.4);
+
+  \draw (12.5,3.4) to[R] (12.5,2.7);
+  \node[right] at (12.58,3.05) {$R_4$};
+  \node[right] at (12.58,2.62) {$10\,\Omega$};
+
+  % 扬声器（简画）
+  \draw (12.5,2.7) -- (12.5,2.42);
+  \draw (12.28,2.30) circle (0.13);
+  \draw (12.41,2.30) -- (12.62,2.46) -- (12.62,2.14) -- cycle;
+  \draw (12.5,2.30) -- (12.5,1.90) node[ground] {};
 \end{circuitikz}

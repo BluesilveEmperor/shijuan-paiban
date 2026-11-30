@@ -8,12 +8,14 @@
   dec/.style={draw, diamond, aspect=2.4, align=center, inner sep=1pt},
   arr/.style={-{Stealth[length=3.5pt]}},
 ]
-  % ── 入口 ──
+  % ── 入口：两条竖线汇到一条横线，再由单箭头进入 ──
   \node[sb] (ph) at (-1.5, 8.9) {用户手机进入};
   \node[sb] (pc) at (1.5, 8.9)  {用户电脑进入};
   \node[box] (login) at (0, 7.9) {网络终端登陆};
-  \draw[arr] (ph.south) -- (ph.south |- 0, 8.35) -- (0, 8.35) -- (login.north);
-  \draw[arr] (pc.south) -- (pc.south |- 0, 8.35) -- (0, 8.35);
+  \draw (ph.south) -- (ph.south |- 0, 8.4);
+  \draw (pc.south) -- (pc.south |- 0, 8.4);
+  \draw (-1.5, 8.4) -- (1.5, 8.4);
+  \draw[arr] (0, 8.4) -- (login.north);
 
   \node[box] (cus) at (0, 6.9) {选择定制};
   \draw[arr] (login) -- (cus);
@@ -33,10 +35,10 @@
   % ── 汇合 ──
   \node[box] (confirm) at (0, 4.2) {用户确认};
   \draw (-4.2, 4.75) -- (4.2, 4.75);
-  \draw[arr] (a1.south) -- (a1.south |- 0, 4.75);
-  \draw[arr] (a2.south) -- (a2.south |- 0, 4.75);
-  \draw[arr] (a3.south) -- (a3.south |- 0, 4.75);
-  \draw[arr] (a4.south) -- (a4.south |- 0, 4.75);
+  \draw (a1.south) -- (a1.south |- 0, 4.75);
+  \draw (a2.south) -- (a2.south |- 0, 4.75);
+  \draw (a3.south) -- (a3.south |- 0, 4.75);
+  \draw (a4.south) -- (a4.south |- 0, 4.75);
   \draw[arr] (0, 4.75) -- (confirm.north);
 
   % ── 主链 ──
@@ -49,16 +51,17 @@
   \draw[arr] (order) -- (design);
   \draw[arr] (design) -- (check);
 
-  % ── 不合格回路 ──
-  \draw[arr] (check.west) -- (-1.2, 0.7) -- (-1.2, 1.7) -- (design.west);
-  \node[font=\scriptsize, above] at (-0.75, 0.72) {不合格};
+  % ── 不合格回路：从检验左侧引回设计制作左侧 ──
+  \draw (check.west) -- (-1.9, 0.7) -- (-1.9, 1.7);
+  \draw[arr] (-1.9, 1.7) -- (design.west);
+  \node[font=\scriptsize, anchor=east] at (-1.98, 1.02) {不合格};
 
   % ── 合格支路 ──
-  \node[box] (logi) at (2.6, 0.7) {进入物流};
-  \node[box] (use)  at (5.2, 0.7) {产品使用};
-  \node[box] (svc)  at (5.2, 1.9) {售后服务};
+  \node[box] (logi) at (2.8, 0.7) {进入物流};
+  \node[box] (use)  at (5.4, 0.7) {产品使用};
+  \node[box] (svc)  at (5.4, 1.9) {售后服务};
   \draw[arr] (check.east) -- (logi.west);
-  \node[font=\scriptsize, below] at (1.2, 0.52) {合格};
+  \node[font=\scriptsize, anchor=north] at (1.45, 0.55) {合格};
   \draw[arr] (logi) -- (use);
   \draw[arr] (svc) -- (use);
 \end{tikzpicture}
