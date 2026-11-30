@@ -30,8 +30,6 @@ STYLES = {
                     space_after_pt=2),
     "题型标题": StyleDef(size_pt=12, bold=True, line_pt=18, space_before_pt=12,
                     space_after_pt=2, keep_with_next=True),
-    "小标题": StyleDef(size_pt=12, bold=True, line_pt=18, space_before_pt=6,
-                   keep_with_next=True),
     "题目": StyleDef(size_pt=12, line_pt=18, space_before_pt=2),
     "选项": StyleDef(size_pt=12, line_pt=18),
     "解答留白": StyleDef(size_pt=12, space_after_pt=141, line_pt=18),

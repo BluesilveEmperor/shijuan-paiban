@@ -84,13 +84,13 @@
       "category": "zhuanti",
       "prompt": "排版专题卷 导数综合专项训练.docx --tier-names '基础,提高,拔高'",
       "input_type": "docx",
-      "expected_output": "使用 zhuanti 系列模板，生成四件套",
+      "expected_output": "使用 zhuanti 系列模板，生成单版本试卷",
       "expected_checks": {
         "compiles": true,
         "uses_zhuanti_template": true,
         "has_tiered_structure": true,
-        "student_version_exists": true,
-        "teacher_version_exists": true
+        "no_teacher_version": true,
+        "no_onepage_version": true
       },
       "manual_checks": [
         "分层名称正确显示",
@@ -103,19 +103,18 @@
       "category": "zhoukan",
       "prompt": "排版周练卷 --mode limited --mcq 4 --msq 1 --blank 2 --saq 1 --date '2026-03-15'",
       "input_type": "generated",
-      "expected_output": "使用 zhoukan 系列模板，生成三种版本",
+      "expected_output": "使用 zhoukan 系列模板，生成单版本试卷",
       "expected_checks": {
         "compiles": true,
         "uses_zhoukan_template": true,
-        "student_version_exists": true,
-        "teacher_version_exists": true,
-        "onepage_version_exists": true,
-        "vars_injected": true
+        "vars_injected": true,
+        "no_teacher_version": true,
+        "no_onepage_version": true
       },
       "manual_checks": [
         "限时训练模式显示正确",
         "题量与参数一致",
-        "学生版隐藏解答"
+        "单版本含作答留白，不出现答案"
       ]
     },
     {
@@ -123,19 +122,18 @@
       "category": "cuoti",
       "prompt": "排版错题卷 第三章函数错题.docx --title '导数章节错题订正' --source '第三章周测'",
       "input_type": "docx",
-      "expected_output": "使用 cuoti 系列模板，含错因/解法/变式结构",
+      "expected_output": "使用 cuoti 系列模板，含错因/解法/变式结构（单版本）",
       "expected_checks": {
         "compiles": true,
         "uses_cuoti_template": true,
         "has_solution_env": true,
-        "student_has_blank_space": true,
-        "teacher_has_full_content": true
+        "has_blank_space": true,
+        "content_in_single_paper": true
       },
       "manual_checks": [
         "难度星级正确显示",
-        "错因分析（红色）仅教师版可见",
-        "正确解法（绿色）仅教师版可见",
-        "学生版有 5cm 订正空间"
+        "错因分析（红色）/正确解法（绿色）同卷呈现",
+        "留 5cm 订正空间"
       ]
     },
     {

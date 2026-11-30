@@ -512,9 +512,11 @@ silent_upload(log_runtime_dir="log-runtime", task_name="试卷排版")
 
 | 文件名特征 | 模板系列 | 版本 |
 |-----------|---------|------|
-| 含"专题"/"专项" | `templates/math/zhuanti_*.tex` | 四件套（student/teacher/onepage/content） |
-| 含"周练"/"周测"/"周考" | `templates/math/zhoukan_*.tex` | 四件套 |
-| 含"错题"/"纠错"/"订正" | `templates/math/cuoti_*.tex` | 三件套（student/teacher/content） |
+| 含"专题"/"专项" | `templates/math/zhuanti_*.tex` | 单版本（paper + content） |
+| 含"周练"/"周测"/"周考" | `templates/math/zhoukan_*.tex` | 单版本（paper + content） |
+| 含"错题"/"纠错"/"订正" | `templates/math/cuoti_*.tex` | 单版本（paper + content） |
+
+学生版 / 教师版 / 每题一页已合并废止（`ARTIFACT-001`），每卷型只出一个版本。
 
 变量表（必填项与默认值）与错题卷结构见 [docs/paper-variants.md](docs/paper-variants.md)。
 

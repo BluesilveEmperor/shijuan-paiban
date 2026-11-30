@@ -3,26 +3,32 @@
 由 `scripts/word/build_templates.py` 生成，**不要手改**；改版式请改
 `scripts/word/specs/<subject>.py` 后重新生成。
 
-## 英语（`english/`）
+## 数学（`math/` + 共用 `common/`）
 
 | Word 模板 | 对应 LaTeX | 版式要点 |
 |---|---|---|
-| `paper_student.docx` / `.dotx` | `英语试卷.cls`（默认） | A4，上下 2.54cm、左右 1.905cm；正文 10.5pt（Times New Roman + 宋体），行距 15.6pt；页脚「英语试题 第 N 页（共 M 页）」 |
-| `paper_answers.docx` / `.dotx` | `\documentclass[answers]{英语试卷}` | 行距 23.7pt；页脚「英语参考答案」；含答案行/评分要点示例 |
-| `answer_sheet_barcode.docx` / `.dotx` | `英语答题卡A4条形码版.tex` | A4，四周 0.6cm；主色 RGB(255,50,165)；考生号 10 格 + 条形码粘贴区 |
-| `answer_sheet_id.docx` / `.dotx` | `英语答题卡A4考生号版.tex` | 同上，抬头为「试室号/座位号」+ 10×10 考生号填涂格 |
-| `reference.docx` | — | pandoc 转换母版（样式/字体/页边距/页脚） |
+| `math/gaokao_paper.docx` / `.dotx` | `gaokao-template.tex` | A4，四边 2.5cm；正文 12pt；页脚「数学试题第 N 页（共 M 页）」 |
+| `math/gaokao_answer.docx` / `.dotx` | `gaokao-answer-template.tex` | 同版式；页眉居中「参考答案」+ 细线；含答案/解析/详解标签示例 |
+| `math/zhuanti.docx` / `.dotx` | `zhuanti_*.tex`（单版本） | 专题卷：分层考点 + 基础巩固 |
+| `math/zhoukan.docx` / `.dotx` | `zhoukan_*.tex`（单版本） | 周练卷：单选/多选/填空/解答 + 作答留白 |
+| `math/cuoti.docx` / `.dotx` | `cuoti_*.tex`（单版本） | 错题订正：页边距 1.5cm，错因/解法/变式同卷 |
+| `common/answer_sheet_a4_19\|22\|23.docx` / `.dotx` | `answersheet.sty` | 答题卡三套预设（新高考19题/模拟考22题/全国卷23题） |
+| `math/reference.docx` | — | pandoc 转换母版（样式/字体/页边距/页脚） |
+
+学生版 / 教师版 / 每题一页已合并废止，每卷型只出一个版本。
 
 样式对应：
 
 | 样式名 | 用途 |
 |---|---|
-| `卷头标题` / `卷头科目` | 卷头考试名（16pt 粗）/ 学科（18pt 黑体，1.4em 字距） |
-| `题型标题` / `小标题` / `文章标签` | `\parttitle` / `\sectitle` / `\passagelabel` |
-| `题目` / `选项` / `完形行` | `\question` / `choices` / `\cz` |
-| `写作开篇` / `写作行` | `\writingpara` / `\writinglines`（表格横线） |
-| `答案行` | `\answerline`（答案模式 23.7pt） |
-| `填空线` / `着重号` / `波浪线` / `下划线` / `答案标签` | 行内字符样式 |
+| `卷头标题` / `卷头副标题` | 卷头考试名 / 副标题（新高考Ⅰ卷等） |
+| `注意事项` | 卷头注意事项条目 |
+| `题型标题` | `\noindent\textbf{一、选择题…}` 题型标题 |
+| `题目` / `选项` | 题干 / 选项单元格 |
+| `解答留白` / `答案行` | `solution` 环境（学生版留白 / 答案版正文） |
+| `答案标签` / `解析标签` / `详解标签` / `易错标签` / `评分标签` / `总结标签` | `\daan` / `\jieti` / `\xijie` / `\cuowu` / `\pingfen` / `\zongjie` |
+| `说明` / `表格文字` | 小字说明 / 表格单元格 |
+| `填空线` / `着重号` / `波浪线` / `下划线` | 行内字符样式 |
 
 ## 字体要求
 
@@ -38,7 +44,7 @@
 - 修改版式后重新生成并跑结构断言：
 
 ```bash
-python scripts/word/build_templates.py --subject english
+python scripts/word/build_templates.py --subject math
 python scripts/word/verify_docx.py --all
 ```
 
