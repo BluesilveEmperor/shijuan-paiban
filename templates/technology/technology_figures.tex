@@ -1,9 +1,22 @@
 \documentclass{technology}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\input{figures/relay_symbol.tex}
 
 \begin{document}
 
 \examtitle{图重绘示例}{技术卷图形（TikZ / circuitikz 矢量重绘）}
+
+\sectionhead{继电器符号规格（放大 2.5 倍，请你确认形状）}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5, font=\small]
+  \pic at (0,0) {techrelay={$J$}};
+  \node[above, font=\scriptsize] at (-0.25,1.70) {顶部引线};
+  \node[below, font=\scriptsize] at (0.25,-0.35) {底部引线};
+  \node[right, font=\scriptsize] at (1.05,0.52) {并接二极管};
+\end{tikzpicture}
+\par\vspace{2pt}{\zihao{5} 继电器符号}
+\end{center}
 
 \sectionhead{一、第 22 题 定制流程图（原为扫描位图）}
 
