@@ -162,6 +162,12 @@ cp "templates/english/answer-sheet/全国卷英语A4答题卡条形码版/英语
 xelatex 英语答题卡A4条形码版.tex && xelatex 英语答题卡A4条形码版.tex
 ```
 
+版面两页：第 1 面页眉 → 选择题 → 语法填空 → 应用文起头（`wafront` 行，默认 3），
+第 2 面应用文续（完整矩形框、不印标题）→ 读后续写（`wb` 是上限，按可用高度自动收缩）。
+写作横线行距 0.65cm；应用文标题在第 1 面黑框外上方；给定首句印在横线上，横线在句后继续。
+各框位置由组距自动推算，紧凑度改 `\eng@profile` 里的 `\eng@rowSep`/`\eng@groupGap`/
+`\eng@blankRow`/`\eng@secGap`，详见 `docs/english-branch.md`。
+
 ### 步骤 7：转 Word（可选）
 
 ```bash

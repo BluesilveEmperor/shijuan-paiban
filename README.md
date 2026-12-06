@@ -149,8 +149,15 @@ python scripts/word/tex2docx.py 英语卷-某考试.tex -o out/
 | `全国卷英语A4答题卡考生号版/英语答题卡A4考生号版.tex` | 10×10 考生号填涂格 |
 
 参数集中在 `\engSetup{...}`：`title / subject / color / bw / id / listening / letter /
-gA / gB / gC / blanks / wa / wb / dear / yours / sign / cont`。
-默认值对应全国卷 2025：选择题 1–55、语法填空 56–65、应用文 10 行、读后续写 18 行。
+gA / gB / gC / blanks / wa / wafront / wb / dear / yours / sign / cont`。
+默认值对应全国卷 2025：选择题 1–55、语法填空 56–65、应用文 18 行（其中 3 行排在第 1 面底部，
+其余 15 行接第 2 面）、读后续写 21 行为上限（按可用高度自动收缩）。
+写作横线行距 0.65cm（应用文与续写统一）；应用文标题在第 1 面黑框外上方，
+第 2 面的续框为完整矩形、不印标题；读后续写的两段给定首句印在横线上，横线在句后继续。
+
+版面两页：第 1 面 = 页眉 + 选择题 + 语法填空 + 应用文起头；第 2 面 = 应用文续 + 读后续写。
+各框位置由组距自动推算（`\eng@rowSep` / `\eng@groupGap` / `\eng@blankRow` / `\eng@secGap`），
+紧凑度只改这几个常量。
 
 ## 基准样本
 

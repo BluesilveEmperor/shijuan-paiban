@@ -2,8 +2,9 @@
 %  英语答题卡.sty —— 全国卷英语 A4 答题卡模板（v1.0）
 % ----------------------------------------------------------------------------
 %  固定两页结构：
-%    第 1 面：页眉（考生信息 + 注意事项）→ 三组选择题 → 语法填空
-%    第 2 面：写作第一节（应用文）→ 写作第二节（读后续写）
+%    第 1 面：页眉（考生信息 + 注意事项）→ 三组选择题 → 语法填空 →
+%             写作第一节（应用文）起头（默认 3 行，底边开口，接第 2 面）
+%    第 2 面：应用文续（其余行）→ 写作第二节（读后续写，按可用高度自动排满）
 %  换卷型只改 \engSetup 里的数据，不必再找坐标。
 %    · title / subject              卷名、科目
 %    · color={R,G,B}  bw=true|false 主色（粉/红/蓝/绿/黑白…）
@@ -14,7 +15,9 @@
 %          阅读 21–40  → {21/20/4/7}   （36–40 七选五，末列 A–G）
 %          完形 41–55  → {41/15/4/0}
 %    · blanks = {起始题号/题数/每行题数}      语法填空 56–65 → {56/10/4}
-%    · wa = {标题/行数}  wb = {标题/行数}     写作两节的标题与横线行数
+%    · wa = {标题/总行数}  wb = {标题/行数}    写作两节的标题与横线行数
+%          应用文总行数按 wafront 拆到第 1 面底部，剩余接第 2 面；
+%          读后续写的行数是上限，超出可用高度时自动收缩。
 %    · letter = true|false          应用文是否印「Dear …/Yours, …」书信套语
 %    · cont = {读后续写首句}         两段共用同一句，可按需改写
 % ----------------------------------------------------------------------------
@@ -55,6 +58,7 @@
   /eng/blanks/.estore in     = \eng@blanks,
   /eng/wa/.estore in         = \eng@wa,
   /eng/wb/.estore in         = \eng@wb,
+  /eng/wafront/.estore in    = \eng@waFront,
   /eng/dear/.estore in       = \eng@dear,
   /eng/yours/.estore in      = \eng@yours,
   /eng/sign/.estore in       = \eng@sign,
@@ -73,7 +77,8 @@
   gC      = {41/15/4/0},
   blanks  = {56/10/4},
   wa      = {三、写作\quad 第一节/10},
-  wb      = {四、写作\quad 第二节/18},
+  wb      = {四、写作\quad 第二节/21},
+  wafront = 3,
   dear    = {Dear Ben,},
   yours   = Yours,
   sign    = Li Hua,
@@ -86,30 +91,44 @@
 \def\eng@selectw{0.5}     % 填涂框宽
 \def\eng@selecth{0.25}    % 填涂框高
 \def\eng@percol{5}        % 每列题数
-\def\eng@rowSep{0.6}      % 同一列上下题距
 \def\eng@colPitch{3.7}    % 相邻两列题号的水平距离
 \def\eng@numd{0.75}       % 题号到第一个选项字母的距离
 \def\eng@letPitch{0.67}   % 相邻选项字母的水平距离
 \def\eng@numx{1.9}        % 第一列题号横坐标
 \def\eng@boxmode{0}       % 0=中括号码 1=矩形码
 
+% 纵向节奏（两种页眉在 \eng@profile 里各自赋值）
+\def\eng@rowSep{0.5}      % 同一列上下题距
+\def\eng@groupGap{0.3}    % 相邻两组选择题的间距
+\def\eng@labelGap{0.7}    % 选择题框顶到首行题号的距离
+\def\eng@choiceSlack{0.45}% 末组最后一行到选择题框底的距离
+\def\eng@secGap{0.8}      % 选择题框 / 语法填空框 / 写作框之间的净空
+\def\eng@blankRow{1.4}    % 语法填空行距
+\def\eng@blankHead{1.0}   % 语法填空框顶到首行题号的距离
+\def\eng@blankFoot{0.55}  % 语法填空末行题号到框底的距离
+\def\eng@waHead{1.00}     % 第 1 面写作框顶到首条横线的距离（标题已移到框外）
+\def\eng@waTailHead{0.85} % 第 2 面应用文续框顶到首条横线的距离
+\def\eng@waBot{1.2}       % 第 1 面写作框的下边界（与语法填空框底对齐）
+\def\eng@lastY{1.2}       % 第 2 面内容的下边界
+\def\eng@lineH{0.65}      % 写作横线行距（应用文与续写统一）
+
 % --------------------------- 两种页眉的版面锚点 ---------------------------
 \newcommand*\eng@profile{%
   \if@engBarcode
     \def\eng@bigTop{19.1}   \def\eng@bigH{18.5}%
-    \def\eng@choiceTop{18.4}\def\eng@choiceH{11}%
-    \def\eng@blankTop{6.7}  \def\eng@blankH{5.5}%
-    \def\eng@blankNumY{5.7}\def\eng@blankRow{1.5}%
+    \def\eng@choiceTop{18.4}%
+    \def\eng@rowSep{0.50}\def\eng@groupGap{0.70}\def\eng@labelGap{0.73}%
+    \def\eng@blankRow{1.25}\def\eng@blankHead{1.00}\def\eng@blankFoot{0.45}%
+    \def\eng@secGap{0.75}\def\eng@choiceSlack{0.35}%
     \def\eng@boxTop{21.5}   \def\eng@boxXa{10.8}\def\eng@boxXb{13.5}\def\eng@boxXc{16.8}%
-    \def\eng@labelGap{0.73}\def\eng@groupGap{0.4}%
     \def\eng@noticeW{9.3}   \def\eng@noticeH{4.5}%
   \else
     \def\eng@bigTop{16.93}  \def\eng@bigH{16.33}%
-    \def\eng@choiceTop{16.23}\def\eng@choiceH{10.23}%
-    \def\eng@blankTop{5.2}  \def\eng@blankH{4}%
-    \def\eng@blankNumY{4.3}\def\eng@blankRow{1.2}%
+    \def\eng@choiceTop{16.23}%
+    \def\eng@rowSep{0.42}\def\eng@groupGap{0.60}\def\eng@labelGap{0.55}%
+    \def\eng@blankRow{1.05}\def\eng@blankHead{0.90}\def\eng@blankFoot{0.45}%
+    \def\eng@secGap{0.70}\def\eng@choiceSlack{0.35}%
     \def\eng@boxTop{19.1}   \def\eng@boxXa{1.2}\def\eng@boxXb{3.9}\def\eng@boxXc{7.2}%
-    \def\eng@labelGap{0.63}\def\eng@groupGap{0.3}%
     \def\eng@noticeW{7.7}   \def\eng@noticeH{4.8}%
   \fi}
 
@@ -277,7 +296,6 @@
 % --------------------------- 语法填空 ---------------------------
 % #1 起始题号  #2 题数  #3 每行题数
 \newcommand*\eng@blankarea[3]{%
-  \pgfmathtruncatemacro{\eng@bnrow}{ceil(#2/#3)}%
   \def\distancew{4}%
   \foreach \i in {0,...,\numexpr#2-1\relax}{%
     \pgfmathtruncatemacro{\cc}{floor(\i/#3)}%
@@ -287,32 +305,110 @@
     \draw[mycolor] (\eng@numx+\rr*\distancew+0.4,\eng@blankNumY-0.2-\cc*\eng@blankRow)
       -- ++(\distancew-0.8,0);}}
 
+% #1 = {起始/题数/每行题数}：先算总行数，供框体定位
+\newcommand*\eng@calcBlanks[1]{%
+  \def\eng@list{#1}%
+  \foreach \a/\b/\c in \eng@list{%
+    \pgfmathtruncatemacro{\eng@tmp}{ceil(\b/\c)}\eng@glob{\eng@bnrow}{\eng@tmp}}}
+
 % 把「起始题号/题数/每行题数」字符串展开后交给 \eng@blankarea
 \newcommand*\eng@runBlanks[1]{%
   \foreach \a/\b/\c in {#1}{\eng@blankarea{\a}{\b}{\c}}}
+
+% --------------------------- 写作 ---------------------------
+\def\linelong{16}\def\linex{1.85}
+
+% 应用文：第 1 面底部起排，标题在框外上方，底边开口（接第 2 面）
+% #1 标题  #2 顶边 y  #3 行数
+\newcommand*\eng@writAhead[3]{%
+  \draw[black] (1.4,#2) -- (18.3,#2);
+  \draw[black] (1.4,#2) -- (1.4,\eng@waBot);
+  \draw[black] (18.3,#2) -- (18.3,\eng@waBot);
+  \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
+    at (1.5,#2+0.58) {\textbf{#1}};
+  \foreach \r in {0,...,\numexpr#3-1\relax}{%
+    \draw[mycolor] (\linex,{#2-\eng@waHead-\r*\eng@lineH}) -- ++(\linelong,0);}%
+  \if@engLetter
+    \node[right, fill=white, inner sep=1pt] at (\linex+0.02,{#2-\eng@waHead}) {\eng@dear};%
+  \fi}
+
+% 应用文续：第 2 面顶部完整边框（不印标题）；框底写入 \eng@watailBot
+% #1 标题（留空则不印）  #2 顶边 y  #3 行数
+\newcommand*\eng@writAtail[3]{%
+  \pgfmathsetmacro{\eng@watailBot}{#2-\eng@waTailHead-(#3-1)*\eng@lineH-0.5}%
+  \draw[black] (1.4,#2) rectangle (18.3,\eng@watailBot);
+  \ifx\relax#1\relax\else
+  \node[anchor=north west, align=left, font=\fontsize{9pt}{9pt}\selectfont]
+    at (1.55,#2-0.05) {#1};
+  \fi
+  \foreach \r in {0,...,\numexpr#3-1\relax}{%
+    \draw[mycolor] (\linex,{#2-\eng@waTailHead-\r*\eng@lineH}) -- ++(\linelong,0);}%
+  \if@engLetter
+    \draw[white,ultra thick] (\linex,{#2-\eng@waTailHead-(#3-1)*\eng@lineH}) -- ++(\linelong,0);%
+    \node[left] at (\linex+\linelong+0.1,{#2-\eng@waTailHead-(#3-1)*\eng@lineH+0.34}) {\eng@yours};%
+    \node[left] at (\linex+\linelong+0.1,{#2-\eng@waTailHead-(#3-1)*\eng@lineH-0.26}) {\eng@sign};%
+  \fi}
+
+% 读后续写：#1 标题  #2 行数上限  #3 顶边 y；按可用高度自动收缩
+\newcommand*\eng@writB[3]{%
+  \pgfmathsetmacro{\eng@bCap}{floor((#3-\eng@lastY-0.5)/\eng@lineH)}%
+  \pgfmathtruncatemacro{\eng@bN}{min(#2,\eng@bCap)}%
+  \pgfmathsetmacro{\eng@hB}{\eng@bN*\eng@lineH+0.5}%
+  \draw[black] (1.4,#3) rectangle ++(16.9,-\eng@hB);
+  \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
+    at (1.55,#3+0.52) {\textbf{#1}};
+  \foreach \r in {0,...,\numexpr\eng@bN-1\relax}{%
+    \draw[mycolor] (\linex,{#3-0.85-\r*\eng@lineH}) -- ++(\linelong,0);}%
+  % 两段给定首句印在横线上：白底只盖住文字本身，横线在句后继续
+  \pgfmathtruncatemacro{\eng@bMid}{floor(\eng@bN/2)}%
+  \node[right, inner sep=1pt, font=\linespread{1}\selectfont, fill=white]
+    at (\linex,{#3-0.85+0.20}) {\eng@cont};
+  \node[right, inner sep=1pt, font=\linespread{1}\selectfont, fill=white]
+    at (\linex,{#3-0.85-\eng@bMid*\eng@lineH+0.20}) {\eng@cont};}
+
+% 解析应用文参数：标题、总行数
+\newcommand*\eng@calcWA[1]{%
+  \def\eng@list{#1}%
+  \foreach \h/\n in \eng@list{%
+    \global\let\eng@waTitle\h
+    \pgfmathtruncatemacro{\eng@tmp}{\n}\eng@glob{\eng@waTot}{\eng@tmp}}}
+
+% 数值宏写入全局（跨 tikzpicture 留存）：#1 目标  #2 来源宏
+\newcommand*\eng@glob[2]{\global\let#1#2}
 
 % --------------------------- 第 1 面 ---------------------------
 \newcommand*\eng@PageOne{%
   \eng@Header
   \draw[rounded corners=10pt,mycolor] (1.2,\eng@bigTop) rectangle ++(17.3,-\eng@bigH);
-  % 选择题/填空题框
-  \draw[black] (1.4,\eng@choiceTop) rectangle (18.3,{\eng@choiceTop-\eng@choiceH});
+  % ---- 选择题：框高按实际组距收紧 ----
+  \pgfmathsetmacro{\eng@topA}{\eng@choiceTop-\eng@labelGap}%
+  \pgfmathsetmacro{\eng@topB}{\eng@topA-(\eng@percol-1)*\eng@rowSep-\eng@groupGap}%
+  \pgfmathsetmacro{\eng@topC}{\eng@topB-(\eng@percol-1)*\eng@rowSep-\eng@groupGap}%
+  \pgfmathsetmacro{\eng@choiceBot}{\eng@topC-(\eng@percol-1)*\eng@rowSep-\eng@choiceSlack}%
+  \draw[black] (1.4,\eng@choiceTop) rectangle (18.3,\eng@choiceBot);
   \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
     at (1.5,\eng@choiceTop+0.6) {\textbf{一、选择题}};
-  \draw[black] (1.4,\eng@blankTop) rectangle ++(16.9,-\eng@blankH);
-  \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
-    at (1.5,\eng@blankTop+0.6) {\textbf{二、语法填空}};
-  % 三组选项
-  \pgfmathsetmacro{\eng@topA}{\eng@choiceTop-\eng@labelGap}%
-  \pgfmathsetmacro{\eng@topB}{\eng@topA-\eng@percol*\eng@rowSep-\eng@groupGap}%
-  \pgfmathsetmacro{\eng@topC}{\eng@topB-\eng@percol*\eng@rowSep-\eng@groupGap}%
   \if@engListen
     \expandafter\eng@runGroup\expandafter{\eng@gA}{\eng@topA}%
   \else \eng@forbid \fi
   \expandafter\eng@runGroup\expandafter{\eng@gB}{\eng@topB}%
   \expandafter\eng@runGroup\expandafter{\eng@gC}{\eng@topC}%
-  % 语法填空
+  % ---- 语法填空：紧随选择题框 ----
+  \expandafter\eng@calcBlanks\expandafter{\eng@blanks}%
+  \pgfmathsetmacro{\eng@blankTop}{\eng@choiceBot-\eng@secGap}%
+  \pgfmathsetmacro{\eng@blankNumY}{\eng@blankTop-\eng@blankHead}%
+  \pgfmathsetmacro{\eng@blankBot}{\eng@blankNumY-(\eng@bnrow-1)*\eng@blankRow-\eng@blankFoot}%
+  \draw[black] (1.4,\eng@blankTop) rectangle (18.3,\eng@blankBot);
+  \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
+    at (1.5,\eng@blankTop+0.6) {\textbf{二、语法填空}};
   \expandafter\eng@runBlanks\expandafter{\eng@blanks}%
+  % ---- 写作第一节：从本面底部起排，余下接第 2 面 ----
+  \expandafter\eng@calcWA\expandafter{\eng@wa}%
+  \pgfmathsetmacro{\eng@waTop}{\eng@blankBot-\eng@secGap}\eng@glob{\eng@waTop}{\eng@waTop}%
+  \pgfmathtruncatemacro{\eng@waCap}{floor((\eng@waTop-\eng@waBot-\eng@waHead)/\eng@lineH)+1}%
+  \pgfmathtruncatemacro{\eng@waCap}{min(\eng@waCap,\eng@waTot)}%
+  \pgfmathtruncatemacro{\eng@waN}{min(\eng@waFront,\eng@waCap)}\eng@glob{\eng@waN}{\eng@waN}%
+  \eng@writAhead{\eng@waTitle}{\eng@waTop}{\eng@waN}%
   % 页面底部提示
   \node[text=mycolor] at (9.85,0.9) {\small 请在各题目的答题区域内作答，超出黑色矩形边框限定区域的答案无效};
   % 上方定位带
@@ -324,47 +420,21 @@
     \fill[black] (\x,28.1) rectangle ++(\eng@selectw,-\eng@selecth);}}
 
 % --------------------------- 第 2 面 ---------------------------
-% #1 标题  #2 行数：写作第一节（应用文）
-\newcommand*\eng@writA[2]{%
-  \pgfmathsetmacro{\eng@hA}{#2*0.83+1.2}%
-  \draw[black] (1.4,26.8) rectangle ++(16.9,-\eng@hA);
-  \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
-    at (1.5,27.4) {\textbf{#1}};
-  \def\linelong{16}\def\linex{9.85-16*0.5}%
-  \foreach \r in {0,...,\numexpr#2-1\relax}{%
-    \draw[mycolor] (\linex,26.8-1.3-\r*0.83) -- ++(\linelong,0);}%
-  \if@engLetter
-    \node[right] at (\linex-0.1,26.3) {\eng@dear};
-    \node[left] at (\linex+\linelong+0.1,{26.8-1.5-(#2-1)*0.83+0.5}) {\eng@yours};
-    \node[left] at (\linex+\linelong+0.1,{26.8-1.5-#2*0.83+0.7}) {\eng@sign};
-    \draw[white,ultra thick] (\linex,{26.8-1.3-(#2-1)*0.83}) -- ++(\linelong,0);
-  \fi}
-% #1 标题  #2 行数：写作第二节（读后续写）
-\newcommand*\eng@writB[2]{%
-  \pgfmathsetmacro{\eng@hB}{#2*0.83+0.5}%
-  \draw[black] (1.4,16.6) rectangle ++(16.9,-\eng@hB);
-  \node[anchor=north west, align=left, font=\fontsize{10pt}{9pt}\selectfont]
-    at (1.5,17.2) {\textbf{#1}};
-  \def\linelong{16}\def\linex{9.85-16*0.5}%
-  \foreach \r in {0,...,\numexpr#2-1\relax}{%
-    \draw[mycolor] (\linex,16.6-0.85-\r*0.83) -- ++(\linelong,0);}%
-  \node[below right, text width=15.8cm, align=left,
-        font=\linespread{1.75}\selectfont, fill=white] at (\linex,16.6-0.43)
-    {\hspace{1em} \eng@cont\hspace{0.1em}%
-     \textcolor{mycolor}{\leaders\hrule height 0.4pt \hfill\kern0pt}};
-  \node[below right, text width=15.8cm, align=left,
-        font=\linespread{1.75}\selectfont, fill=white]
-    at (\linex,{16.6-0.43-#2*0.5*0.83})
-    {\hspace{1em} \eng@cont\hspace{0.1em}%
-     \textcolor{mycolor}{\leaders\hrule height 0.4pt \hfill\kern0pt}};}
-\newcommand*\eng@runWA[1]{\foreach \h/\n in {#1}{\eng@writA{\h}{\n}}}
-\newcommand*\eng@runWB[1]{\foreach \h/\n in {#1}{\eng@writB{\h}{\n}}}
+% #1 写作第二节标题  #2 行数上限
+\newcommand*\eng@runWB[1]{\def\eng@list{#1}%
+  \foreach \h/\n in \eng@list{\eng@PageTwo{\h}{\n}}}
 
-\newcommand*\eng@PageTwo{%
+\newcommand*\eng@PageTwo[2]{%
   \draw[rounded corners=10pt,mycolor] (1.2,27.5) rectangle ++(17.3,-26.9);
-  \expandafter\eng@runWA\expandafter{\eng@wa}%
-  \node[text=mycolor] at (9.85,0.9) {\small 请在各题目的答题区域内作答，超出黑色矩形边框限定区域的答案无效};
-  \expandafter\eng@runWB\expandafter{\eng@wb}}
+  \pgfmathtruncatemacro{\eng@waBack}{\eng@waTot-\eng@waN}%
+  \ifnum\eng@waBack>0
+    \eng@writAtail{\relax}{27.15}{\eng@waBack}%
+    \pgfmathsetmacro{\eng@bTop}{\eng@watailBot-0.62}%
+  \else
+    \pgfmathsetmacro{\eng@bTop}{26.9}%
+  \fi
+  \eng@writB{#1}{#2}{\eng@bTop}%
+  \node[text=mycolor] at (9.85,0.9) {\small 请在各题目的答题区域内作答，超出黑色矩形边框限定区域的答案无效};}
 
 % --------------------------- 页脚与四角定位块 ---------------------------
 \newcommand*\eng@footer{\eng@subject 答题卡\quad 第 \thepage\ 页（共 \pageref{LastPage}\ 页）}
@@ -392,6 +462,6 @@
   \centering
   \begin{tikzpicture}
     \useasboundingbox (0,0) rectangle (\eng@pw,\eng@ph);
-    \eng@PageTwo
+    \expandafter\eng@runWB\expandafter{\eng@wb}%
   \end{tikzpicture}}
 \makeatother
